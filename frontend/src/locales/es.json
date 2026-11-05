@@ -233,6 +233,10 @@
     "title": "Conversor Vigesimal a GPA y ECTS",
     "description": "Equivalencia de notas de 0 a 20 a escala 4.0 de EE.UU. y grados europeos ECTS."
   },
+  "cts": {
+    "title": "Calculadora de CTS",
+    "description": "Calcula el depósito semestral de CTS (Mayo y Noviembre), remuneración computable y libre retiro."
+  },
   "privacyPage": {
     "title": "Política de Privacidad",
     "subtitle": "Compromiso de privacidad, procesamiento local y cookies publicitarias.",

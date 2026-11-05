@@ -233,6 +233,10 @@
     "title": "Vigesimal (0-20) to US GPA & ECTS Converter",
     "description": "Convert Peruvian grades to US 4.0 GPA, letter grades, and European ECTS scales."
   },
+  "cts": {
+    "title": "CTS Severance Pay Calculator",
+    "description": "Calculate semiannual CTS deposit (May and November), computable wage, and withdrawal thresholds."
+  },
   "privacyPage": {
     "title": "Privacy Policy",
     "subtitle": "Privacy commitment, local execution, and advertising cookies policy.",

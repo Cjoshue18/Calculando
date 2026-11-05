@@ -37,6 +37,7 @@ const routes = [
             <li><a href="/calculadora-tea-tcea" class="font-bold hover:underline">Calculadora TEA / TCEA</a> - Simulación de cuotas bancarias en sistema francés, conversión TEA a TEM y cronograma de pagos.</li>
             <li><a href="/calculadora-renta-quinta-categoria" class="font-bold hover:underline">Calculadora de Renta de 5ta Categoría</a> - Retención mensual proyectada en boleta de planilla con deducción inafecta de 7 UIT (Art. 46 LIR) y tramos progresivos SUNAT.</li>
             <li><a href="/conversor-notas-gpa-vigesimal" class="font-bold hover:underline">Conversor Vigesimal a GPA y ECTS</a> - Equivalencia oficial de notas de 0 a 20 a GPA 4.0 de EE.UU. (WES) y escala europea ECTS para becas y posgrados.</li>
+            <li><a href="/calculadora-cts" class="font-bold hover:underline">Calculadora de CTS</a> - Depósito semestral de mayo y noviembre, remuneración computable y libre retiro conforme al D.S. 001-97-TR.</li>
           </ul>
         </section>
         <section class="mt-8 border-t pt-6 text-sm text-slate-600">
@@ -267,6 +268,44 @@ const routes = [
       {
         q: '¿Qué es la Fórmula Bávara Modificada utilizada en Alemania?',
         a: 'Es la fórmula oficial adoptada por universidades alemanas y el DAAD: N_Alemania = 1 + 3 × [(N_max - N) / (N_max - N_min)], donde 1.0 es la nota máxima de excelencia y 4.0 es la nota mínima para aprobar.',
+      },
+    ],
+  },
+  {
+    path: '/calculadora-cts',
+    title: 'Calculadora de CTS Mayo y Noviembre (Perú) - Calculando',
+    description: 'Calcula el depósito de CTS de mayo y noviembre en Perú. Desglose de remuneración computable, sexto de gratificación, asignación familiar y libre disponibilidad de fondos (D.S. 001-97-TR).',
+    schemaType: 'MathSolver',
+    heading: 'Calculadora de Compensación por Tiempo de Servicios (CTS)',
+    contentHtml: `
+      <article class="space-y-6">
+        <header>
+          <h1 class="text-3xl font-bold mb-2">Calculadora de CTS Mayo y Noviembre (Perú)</h1>
+          <p class="text-slate-600">Cálculo oficial de Compensación por Tiempo de Servicios (CTS), remuneración computable y libre disponibilidad de fondos según el D.S. N° 001-97-TR.</p>
+        </header>
+        <section class="space-y-3">
+          <h2 class="text-xl font-semibold">Remuneración Computable y Depósito Semestral</h2>
+          <p>La CTS es un beneficio social de previsión para el trabajador dependiente. La Remuneración Computable (RC) incluye el sueldo básico, la asignación familiar (S/ 102.50) y un sexto (1/6) de la última gratificación ordinaria percibida.</p>
+          <p>La fórmula de cálculo fracciona la remuneración computable a razón de 1/12 por cada mes calendario completo laborado en el semestre y 1/360 por cada día adicional.</p>
+        </section>
+        <section class="space-y-3">
+          <h2 class="text-xl font-semibold">Caso Práctico Resuelto: Sueldo de S/ 2,500 con Asignación Familiar</h2>
+          <p>Sueldo básico = S/ 2,500.00. Asignación familiar = S/ 102.50. Sexto de gratificación (1/6) = S/ 433.75. Remuneración computable = S/ 3,036.25. Por un semestre completo de 6 meses, el depósito de CTS asciende a S/ 1,518.13.</p>
+        </section>
+        <section class="space-y-3">
+          <h2 class="text-xl font-semibold">Disponibilidad y Libre Retiro</h2>
+          <p>En el régimen ordinario (D.S. 008-2011-TR), se protege un fondo intangible equivalente a 4 remuneraciones brutas, permitiendo retirar el 100% del saldo excedente. Asimismo, bajo normas de libre disponibilidad extraordinaria (Ley 32027), se autoriza el retiro total de fondos acumulados.</p>
+        </section>
+      </article>
+    `,
+    faqs: [
+      {
+        q: '¿Cuándo se deposita la CTS en el Perú?',
+        a: 'La CTS se deposita dos veces al año de forma obligatoria: hasta el 15 de mayo (periodo noviembre-abril) y hasta el 15 de noviembre (periodo mayo-octubre).',
+      },
+      {
+        q: '¿Qué conceptos integran la Remuneración Computable de la CTS?',
+        a: 'La remuneración computable incluye el sueldo básico, la asignación familiar (si percibe S/ 102.50) y un sexto de la última gratificación legal percibida.',
       },
     ],
   },

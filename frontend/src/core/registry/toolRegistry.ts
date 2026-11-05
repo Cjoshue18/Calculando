@@ -6,7 +6,8 @@ import {
   Receipt, 
   Layers,
   Briefcase,
-  Award
+  Award,
+  PiggyBank
 } from 'lucide-react';
 
 export type ToolCategory = 'all' | 'academic' | 'finance' | 'time' | 'dev';
@@ -140,5 +141,21 @@ export const toolRegistry: ToolMetadata[] = [
     badge: 'Nuevo',
     badgeEn: 'New',
     keywords: ['gpa', 'vigesimal', 'conversor', 'ects', 'wes', 'daad', 'fulbright', 'beca 18', 'notas'],
+  },
+  {
+    id: 'cts-calculator',
+    slug: '/calculadora-cts',
+    nameKey: 'cts.title',
+    defaultNameEs: 'Calculadora de CTS',
+    defaultNameEn: 'CTS Severance Pay Calculator',
+    descriptionKey: 'cts.description',
+    defaultDescriptionEs: 'Calcula el depósito semestral de CTS (Mayo y Noviembre), remuneración computable y libre retiro.',
+    defaultDescriptionEn: 'Calculate semiannual CTS deposit (May and November), computable wage, and withdrawal thresholds.',
+    category: 'finance',
+    icon: PiggyBank,
+    isAvailable: true,
+    badge: 'Nuevo',
+    badgeEn: 'New',
+    keywords: ['cts', 'compensacion', 'tiempo de servicios', 'mayo', 'noviembre', 'sunafil', 'sueldo', 'planilla', 'peru'],
   },
 ];
