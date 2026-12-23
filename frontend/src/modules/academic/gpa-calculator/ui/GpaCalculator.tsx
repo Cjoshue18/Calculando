@@ -755,8 +755,8 @@ export const GpaCalculator: React.FC = () => {
             </div>
             <p className="text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">
               {language === 'en'
-                ? 'Calculando is a fast, 100% private math utility suite. Your support helps keep it ad-free and free forever.'
-                : 'Calculando es una suite de cálculo rápido, 100% client-side y privada. Tu apoyo contribuye al mantenimiento libre de publicidad.'}
+                ? 'Calculando is a fast, 100% private math utility suite. Your voluntary support helps maintain and expand our free calculation tools.'
+                : 'Calculando es una suite de cálculo rápido, 100% client-side y privada. Tu apoyo voluntario contribuye al mantenimiento y desarrollo continuo de herramientas gratuitas.'}
             </p>
           </div>
           <div className="mt-4">

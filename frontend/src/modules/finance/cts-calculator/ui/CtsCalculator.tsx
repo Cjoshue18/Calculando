@@ -180,7 +180,7 @@ export const CtsCalculator: React.FC = () => {
 
             {/* Quick Salary Chips */}
             <div className="flex flex-wrap gap-1.5">
-              {[1025, 1500, 2500, 3500, 5000, 7500].map((val) => (
+              {[1230, 1500, 2500, 3500, 5000, 7500].map((val) => (
                 <button
                   key={val}
                   type="button"
@@ -203,8 +203,8 @@ export const CtsCalculator: React.FC = () => {
                 />
                 <span className="text-xs font-semibold text-slate-800 dark:text-zinc-200">
                   {isEn 
-                    ? 'Receives Family Allowance (10% Minimum Wage = S/ 102.50)' 
-                    : 'Percibe Asignación Familiar (10% de la RMV = S/ 102.50)'}
+                    ? 'Receives Family Allowance (10% Minimum Wage = S/ 123.00)' 
+                    : 'Percibe Asignación Familiar (10% de la RMV = S/ 123.00)'}
                 </span>
               </label>
               <p className="text-[11px] text-slate-500 dark:text-zinc-400 pl-6 leading-relaxed">
@@ -386,7 +386,7 @@ export const CtsCalculator: React.FC = () => {
             Transparencia Matemática y Legal
           </div>
           <h3 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">
-            📐 Formulación Oficial del D.S. N° 001-97-TR (Ley de CTS)
+            Formulación Oficial del D.S. N° 001-97-TR (Ley de CTS)
           </h3>
           <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">
             Fórmula de cálculo para la Remuneración Computable y la fracción de depósito semestral:

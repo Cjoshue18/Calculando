@@ -109,6 +109,11 @@ export const IgvCalculatorPage: React.FC = () => {
             : 'El cliente abona S/ 180.00 a la cuenta de detracciones de SUNAT y transfiere S/ 1,320.00 directamente a la cuenta del proveedor.',
         }}
         faqs={faqs}
+        relatedGuide={{
+          slug: '/guias/igv-18-detracciones-spot-sunat-peru',
+          title: 'IGV 18% y detracciones SPOT de SUNAT: guía contable con ejemplos',
+          summary: 'Composición 16% + 2% IPM, desglose inverso entre 1.18 y principales tasas de detracción en el Banco de la Nación.',
+        }}
       />
     </ToolLayout>
   );

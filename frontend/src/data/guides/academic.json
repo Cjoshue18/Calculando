@@ -1,0 +1,290 @@
+[
+  {
+    "slug": "como-calcular-nota-final-redondeo-universidades-peru",
+    "title": "Cómo calcular tu nota final y las reglas de redondeo en universidades del Perú",
+    "seoTitle": "Cómo calcular la nota final y redondeo (10.5 vs 11) en Perú - Calculando",
+    "description": "Guía completa sobre la escala vigesimal (0 a 20), Ley Universitaria N.° 30220, reglas de redondeo 10.5 a 11 en universidades peruanas, examen sustitutorio y casos resueltos.",
+    "category": "academic",
+    "readingTimeMinutes": 6,
+    "publishedAt": "2026-12-22",
+    "updatedAt": "2026-12-22",
+    "relatedToolSlug": "/calculadora-nota-final",
+    "relatedToolName": "Calculadora de Nota Final",
+    "summary": "Aprende a despejar exactamente cuánto necesitas en el examen final según tu sílabo, cómo funciona el redondeo del medio punto en actas y qué hacer si la nota requerida supera 20.",
+    "sections": [
+      {
+        "id": "escala-vigesimal",
+        "heading": "1. La escala vigesimal y la Ley Universitaria N.° 30220",
+        "paragraphs": [
+          "En el sistema de educación superior del Perú, las calificaciones de pregrado y posgrado se expresan de forma estándar en la escala vigesimal que va de 0 a 20 puntos. Bajo el marco de la Ley Universitaria N.° 30220 y los reglamentos académicos supervisados por SUNEDU, cada asignatura debe definir en su sílabo oficial las evaluaciones, los porcentajes de ponderación y la nota mínima aprobatoria.",
+          "La suma de los pesos porcentuales de todas las evaluaciones del curso (prácticas calificadas, laboratorios, trabajos grupales, controles de lectura, examen parcial y examen final) debe ser exactamente igual al 100%. Un error frecuente entre estudiantes consiste en promediar las notas de manera simple sin multiplicar cada una por su peso real."
+        ],
+        "callout": {
+          "title": "Regla clave del sílabo",
+          "text": "Antes de proyectar tu examen final, verifica si tu facultad elimina la práctica calificada más baja (por ejemplo, 'se promedian las 3 mejores de 4 prácticas'). Eso cambia drásticamente el puntaje acumulado."
+        }
+      },
+      {
+        "id": "formula-despeje",
+        "heading": "2. Fórmula exacta para saber cuánto necesitas en el examen final",
+        "paragraphs": [
+          "Para calcular la calificación mínima requerida en la última evaluación, primero obtienes tus puntos acumulados multiplicando cada nota previa por su peso decimal (por ejemplo, 20% equivale a 0.20). Luego restas ese acumulado de la nota mínima aprobatoria y divides el resultado entre el peso del examen final.",
+          "La fórmula aritmética es: Nota Requerida = (Nota Mínima - Puntos Acumulados) / Peso del Examen Final. Si el resultado es negativo o igual a cero, significa que ya aseguraste la aprobación del curso incluso sin sumar puntos adicionales en la última evaluación."
+        ],
+        "table": {
+          "caption": "Ejemplos de nota requerida en un examen final de peso 40% (meta 10.50 y 11.00)",
+          "headers": ["Puntos acumulados (60%)", "Promedio previo equivalente", "Nota necesaria para 10.50", "Nota necesaria para 11.00"],
+          "rows": [
+            ["4.80 pts", "08.00", "14.25", "15.50"],
+            ["5.40 pts", "09.00", "12.75", "14.00"],
+            ["6.00 pts", "10.00", "11.25", "12.50"],
+            ["6.60 pts", "11.00", "09.75", "11.00"],
+            ["7.20 pts", "12.00", "08.25", "09.50"],
+            ["8.40 pts", "14.00", "05.25", "06.50"]
+          ]
+        }
+      },
+      {
+        "id": "redondeo-universidades",
+        "heading": "3. Reglas de redondeo: 10.5 vs 11 en universidades del Perú",
+        "paragraphs": [
+          "Aunque la nota mínima aprobatoria formal en actas es 11, la mayoría de instituciones universitarias del país aplica el redondeo aritmético favorable al estudiante en el promedio final consolidado: toda fracción igual o mayor a 0.5 se eleva al entero inmediato superior (por ejemplo, 10.50 pasa a 11 y 13.50 pasa a 14).",
+          "Sin embargo, existen diferencias importantes según el reglamento de cada casa de estudios. En facultades con alta exigencia académica, las evaluaciones parciales conservan sus decimales exactos sin redondear, y el redondeo se ejecuta una sola vez al cerrar el acta oficial del curso."
+        ],
+        "table": {
+          "caption": "Criterios referenciales de redondeo en actas (verificar siempre sílabo vigente)",
+          "headers": ["Tipo de institución / esquema", "Nota mínima en acta", "Fracción 10.50 en promedio final", "Observación práctica"],
+          "rows": [
+            ["Esquema estándar (UNMSM, UNI, URP)", "11", "Redondea a 11 (aprobado)", "El redondeo suele aplicarse solo al promedio final"],
+            ["Esquema con décimas estrictas", "11", "Puede mantenerse en 10.5 (según sílabo)", "Algunas facultades de posgrado exigen 11.0 o 13.0 exacto"],
+            ["Cursos con nota en entero (UPC, UPN, UTP)", "13 (algunos regímenes)", "Depende de la política de la carrera", "Verificar si la mínima es 11 o 13 en tu malla curricular"],
+            ["Escala PUCP (decimales al cierre)", "11", "10.50 redondea a 11 en acta", "En fórmulas continuas se conserva precisión previa"]
+          ]
+        }
+      },
+      {
+        "id": "ejemplo-resuelto",
+        "heading": "4. Caso práctico resuelto paso a paso",
+        "paragraphs": [
+          "Supongamos un curso de Cálculo Diferencial con la siguiente distribución en el sílabo: Prácticas Calificadas (30%) con promedio de 12.00, Examen Parcial (30%) con nota de 11.00 y Examen Final (40%).",
+          "Paso 1: Puntos por prácticas = 12.00 x 0.30 = 3.60 puntos. Paso 2: Puntos por parcial = 11.00 x 0.30 = 3.30 puntos. Paso 3: Acumulado total hasta antes del final = 3.60 + 3.30 = 6.90 puntos. Paso 4: Si la universidad aprueba con 10.50 (redondeable a 11), la nota mínima requerida es (10.50 - 6.90) / 0.40 = 9.00. Si exige 11.00 sin redondeo, necesitas (11.00 - 6.90) / 0.40 = 10.25."
+        ]
+      },
+      {
+        "id": "sustitutorio-aplazados",
+        "heading": "5. Qué hacer si necesitas más de 20: examen sustitutorio y aplazados",
+        "paragraphs": [
+          "Cuando la fórmula arroja un valor superior a 20.00, es matemáticamente imposible aprobar con el examen final ordinario porque el máximo puntaje permitido en escala vigesimal es 20. En ese escenario conviene revisar de inmediato dos mecanismos reglamentarios:",
+          "El examen sustitutorio permite reemplazar la calificación más baja entre el examen parcial y el examen final (en algunas universidades también sustituye la peor práctica). El examen de aplazados o de recuperación, en cambio, se rinde después del cierre de actas y suele exigir un promedio mínimo previo (por ejemplo 07 u 08) para poder inscribirse."
+        ],
+        "bullets": [
+          "Verifica si el examen sustitutorio tiene un requisito de asistencia mínima (generalmente 70%).",
+          "Comprueba si el curso permite reemplazar el examen parcial o solo la nota más baja entre parcial y final.",
+          "Calcula previamente si te conviene rendir el sustitutorio por el parcial cuando este tuvo un peso alto y una nota muy baja."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "¿El redondeo de 10.5 a 11 se aplica también en el examen parcial?",
+        "answer": "Por regla general, no. En la mayoría de universidades peruanas las notas parciales y prácticas se ingresan con decimales y el redondeo aritmético de medio punto (0.50) se aplica únicamente al calcular el promedio final que va al acta oficial."
+      },
+      {
+        "question": "¿Qué sucede si un curso exige nota mínima 13 en lugar de 11?",
+        "answer": "En ciertos programas universitarios, institutos técnicos y maestrías la mínima aprobatoria es 13. En la Calculadora de Nota Final puedes cambiar el campo de nota mínima aprobatoria a 12.5 o 13 para ajustar exactamente el despeje."
+      },
+      {
+        "question": "¿Cómo se calcula cuando se elimina la práctica calificada más baja?",
+        "answer": "Descarta la menor nota entre tus prácticas calificadas antes de promediar el bloque de prácticas. Luego ingresa ese promedio resultante con el peso total que el sílabo asigna a las prácticas."
+      },
+      {
+        "question": "¿Puedo aprobar un curso si ya superé los 11 puntos antes del final?",
+        "answer": "Matemáticamente sí, pero verifica en tu reglamento si existe una cláusula de nota mínima obligatoria en el examen final o si no presentarte genera la condición de 'No se presentó' (NSP) o anulación de acta."
+      }
+    ]
+  },
+  {
+    "slug": "promedio-ponderado-tercio-quinto-superior-peru",
+    "title": "Promedio ponderado por créditos: cómo se calcula el tercio y quinto superior en Perú",
+    "seoTitle": "Promedio ponderado, PPS, PPA y Tercio Superior en Perú - Calculando",
+    "description": "Descubre la diferencia entre promedio simple, PPS y PPA, el peso real de los créditos académicos según la Ley Universitaria N.° 30220 y cómo impacta desaprobar un curso.",
+    "category": "academic",
+    "readingTimeMinutes": 6,
+    "publishedAt": "2026-12-22",
+    "updatedAt": "2026-12-22",
+    "relatedToolSlug": "/promedio-ponderado-acumulado",
+    "relatedToolName": "Promedio Ponderado por Créditos",
+    "summary": "Entiende por qué dos cursos con la misma nota no pesan igual en tu récord académico, cómo calcular tu PPS y PPA con exactitud y qué necesitas para mantenerte en tercio o quinto superior.",
+    "sections": [
+      {
+        "id": "simple-vs-ponderado",
+        "heading": "1. Diferencia entre promedio simple, PPS y PPA",
+        "paragraphs": [
+          "El promedio simple suma todas tus notas y divide entre la cantidad de cursos matriculados. Ese método ignora el esfuerzo académico que representa cada materia. En contraste, el promedio ponderado por créditos asigna un peso proporcional a la carga horaria establecida en la Ley Universitaria N.° 30220, donde un crédito equivale aproximadamente a 16 horas de teoría o 32 horas de práctica por ciclo.",
+          "En el récord oficial de cualquier universidad se reportan dos indicadores distintos: el Promedio Ponderado Semestral (PPS), que mide exclusivamente tu desempeño del último ciclo cursado, y el Promedio Ponderado Acumulado (PPA), que integra todas las asignaturas llevadas desde el primer semestre."
+        ],
+        "table": {
+          "caption": "Comparación entre los tres promedios académicos más utilizados",
+          "headers": ["Indicador", "Alcance", "Uso principal"],
+          "rows": [
+            ["Promedio simple", "Sin pesos de créditos", "Solo referencia informal (no oficial)"],
+            ["PPS (Semestral)", "Cursos de un solo ciclo", "Prioridad de matrícula del siguiente periodo y becas de mérito semestral"],
+            ["PPA (Acumulado)", "Toda la carrera hasta la fecha", "Tercio, quinto y décimo superior, titulación y postulación a posgrados"]
+          ]
+        }
+      },
+      {
+        "id": "impacto-creditos",
+        "heading": "2. Por qué un curso de 5 créditos define tu semestre",
+        "paragraphs": [
+          "Matemáticamente, el promedio ponderado se obtiene multiplicando la nota final de cada curso por sus créditos (puntos de calidad) y dividiendo la suma total entre el total de créditos matriculados: PPA = Suma(Nota_i x Creditos_i) / Suma(Creditos_i).",
+          "Un curso troncal de ingeniería como Cálculo II o Física General (5 créditos) tiene exactamente 2.5 veces más peso que un taller electivo de 2 créditos. Sacar 18 en un curso de 2 créditos aporta 36 puntos de calidad, mientras que sacar 18 en un curso de 5 créditos aporta 90 puntos."
+        ],
+        "table": {
+          "caption": "Ejemplo real de un ciclo de 18 créditos",
+          "headers": ["Curso", "Créditos", "Nota final", "Puntos (Nota x Cr.)"],
+          "rows": [
+            ["Cálculo II", "5", "14.00", "70.00"],
+            ["Física I", "4", "16.00", "64.00"],
+            ["Algoritmos y Estructuras", "4", "17.00", "68.00"],
+            ["Estadística Básica", "3", "15.00", "45.00"],
+            ["Taller de Redacción", "2", "18.00", "36.00"],
+            ["Total", "18", "PPS = 15.72", "283.00"]
+          ]
+        }
+      },
+      {
+        "id": "impacto-desaprobar",
+        "heading": "3. Cómo afecta desaprobar un curso a tu promedio acumulado",
+        "paragraphs": [
+          "En la mayoría de universidades peruanas, cuando un estudiante desaprueba una asignatura (por ejemplo con 08 en un curso de 4 créditos), esos créditos y esa nota desaprobatoria sí entran al denominador y numerador del PPS y del PPA.",
+          "Para recuperar el promedio anterior tras una nota desaprobatoria de 08 en un curso de 4 créditos, no basta con sacar 12 en el siguiente intento: si ambos intentos permanecen en el historial acumulado, necesitarías promediar notas superiores a 16 en cursos de igual creditaje durante varios ciclos para compensar la caída."
+        ],
+        "callout": {
+          "title": "Consejo de matrícula estratégica",
+          "text": "Si estás cursando una materia de 5 créditos con riesgo alto de desaprobar y aún estás dentro de la fecha límite de retiro de curso, evalúa con tu tutor académico si retirarte oportunamente protege tu orden de mérito."
+        }
+      },
+      {
+        "id": "orden-de-merito",
+        "heading": "4. Cómo funcionan el tercio, quinto y décimo superior",
+        "paragraphs": [
+          "El orden de mérito no se determina por un número mágico fijo (como tener 15.00 o 16.00), sino por ranking relativo dentro de tu cohorte, facultad o promoción. La universidad ordena a todos los alumnos activos de mayor a menor PPA y realiza cortes porcentuales.",
+          "El Tercio Superior agrupa al 33.3% con mejor promedio; el Quinto Superior al mejor 20%; y el Décimo Superior al mejor 10%. Estas constancias oficiales son requisitos decisivos para postular a becas (como Pronabec), programas de intercambio estudiantil y convocatorias de prácticas preprofesionales en banca, minería y tecnología."
+        ],
+        "bullets": [
+          "En facultades de ingeniería y ciencias básicas, el tercio superior suele ubicarse alrededor de 13.5 a 14.8 puntos.",
+          "En carreras con promedios más altos, el tercio superior puede requerir 15.5 o más puntos acumulados.",
+          "Para obtener la constancia oficial debes haber aprobado un mínimo de créditos en el periodo evaluado (varía por reglamento)."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "¿Los cursos retirados afectan el promedio ponderado?",
+        "answer": "Cuando un estudiante realiza un retiro oficial dentro del calendario académico, la asignatura no genera nota ni suma créditos al denominador del PPS ni del PPA."
+      },
+      {
+        "question": "¿Si repito un curso jalado, se borra la nota anterior del PPA?",
+        "answer": "Depende de la universidad. En el promedio ponderado histórico se suelen mantener todas las calificaciones obtenidas, mientras que en el promedio de egreso algunas instituciones sustituyen la nota anterior por la aprobatoria."
+      },
+      {
+        "question": "¿Un curso de idioma o deporte extracurricular suma al PPA?",
+        "answer": "Solo si forma parte de tu plan de estudios obligatorio o electivo con valor en créditos. Las actividades extracurriculares de cero créditos no modifican el promedio ponderado."
+      },
+      {
+        "question": "¿Cuántos decimales se usan para el orden de mérito?",
+        "answer": "Aunque la boleta visual suele mostrar 2 decimales, las oficinas de registros académicos utilizan hasta 3 o 4 decimales para desempatar posiciones en el tercio y quinto superior."
+      }
+    ]
+  },
+  {
+    "slug": "convertir-notas-vigesimal-gpa-ects-becas",
+    "title": "Cómo convertir notas vigesimales (0 a 20) a GPA 4.0, ECTS y escala alemana para becas",
+    "seoTitle": "Convertir notas 0-20 a GPA 4.0 y ECTS (WES, DAAD, Fulbright) - Calculando",
+    "description": "Aprende por qué dividir entre 5 es un error al postular a becas en el extranjero. Tablas oficiales WES/Fulbright, sistema europeo ECTS y Fórmula Bávara Modificada.",
+    "category": "academic",
+    "readingTimeMinutes": 7,
+    "publishedAt": "2026-12-22",
+    "updatedAt": "2026-12-22",
+    "relatedToolSlug": "/conversor-notas-gpa-vigesimal",
+    "relatedToolName": "Conversor Vigesimal a GPA y ECTS",
+    "summary": "Si vas a postular a una maestría o beca internacional, usar una simple regla de tres puede perjudicar tu candidatura. Conoce los métodos de conversión aceptados por WES, Fulbright y DAAD.",
+    "sections": [
+      {
+        "id": "error-regla-tres",
+        "heading": "1. Por qué dividir tu nota entre 5 es un error grave",
+        "paragraphs": [
+          "El error más extendido entre egresados peruanos al llenar formularios de admisión en Estados Unidos o Europa es dividir su promedio vigesimal entre 5 (regla de tres simple). Por ejemplo, un promedio de 15/20 parecería dar 3.00/4.00, y un 10/20 arrojaría 2.00/4.00.",
+          "Esa equivalencia lineal falla por completo porque ignora el umbral aprobatorio de cada sistema. En el Perú, las notas aprobatorias van de 11 a 20 (9 puntos útiles) y un 10 es desaprobado (equivale a F o 0.00 en EE.UU.). En el sistema estadounidense, el rango aprobatorio universitario va de 2.00 (C) a 4.00 (A), lo que representa una distribución distinta y mucho más exigente en la parte superior de la escala peruana."
+        ],
+        "callout": {
+          "title": "Ejemplo del daño de la regla de tres",
+          "text": "Un excelente estudiante de ingeniería en Perú con promedio de 16.5/20 pertenece al quinto superior. Si aplica una división directa entre 5, reportaría 3.30 GPA, cuando bajo el estándar oficial WES su rendimiento se homologa entre 3.70 y 4.00."
+        }
+      },
+      {
+        "id": "tabla-wes",
+        "heading": "2. Tabla de equivalencia WES / Fulbright (Perú a GPA 4.0)",
+        "paragraphs": [
+          "Organizaciones evaluadoras reconocidas internacionalmente, como World Education Services (WES), utilizan escalas no lineales por tramos para homologar certificados universitarios del Perú hacia el sistema de Estados Unidos y Canadá.",
+          "La siguiente tabla resume las equivalencias de referencia utilizadas para becas y admisiones de posgrado. Recuerda que muchas universidades exigen que no conviertas tus notas por tu cuenta si el formulario solicita expresamente tu escala original (0 a 20)."
+        ],
+        "table": {
+          "caption": "Tabla referencial de conversión vigesimal (0-20) a GPA 4.0 y ECTS",
+          "headers": ["Escala Vigesimal (Perú)", "US GPA (4.0)", "Letra EE.UU.", "Grado ECTS (Europa)", "Rendimiento referencial"],
+          "rows": [
+            ["19.00 - 20.00", "4.00", "A+", "A", "Excelente / Décimo Superior"],
+            ["18.00 - 18.99", "4.00", "A", "A", "Sobresaliente / Magna Cum Laude"],
+            ["16.50 - 17.99", "3.70", "A-", "B", "Muy Bueno / Quinto Superior"],
+            ["15.00 - 16.49", "3.33", "B+", "B", "Notable / Tercio Superior"],
+            ["14.00 - 14.99", "3.00", "B", "C", "Bueno / Competente"],
+            ["13.00 - 13.99", "2.70", "B-", "C", "Satisfactorio"],
+            ["12.00 - 12.99", "2.30", "C+", "D", "Aceptable"],
+            ["11.00 - 11.99", "2.00", "C", "E", "Aprobado mínimo"],
+            ["0.00 - 10.99", "0.00", "F", "F", "Desaprobado"]
+          ]
+        }
+      },
+      {
+        "id": "formula-bavara",
+        "heading": "3. La Fórmula Bávara Modificada para Alemania y el DAAD",
+        "paragraphs": [
+          "Si planeas estudiar una maestría en Alemania, Austria o programas vinculados al DAAD, las universidades aplican la Fórmula Bávara Modificada (Modifizierte Bayerische Formel). En el sistema alemán la escala está invertida: 1.0 es la máxima excelencia posible, 4.0 es el mínimo aprobatorio y 5.0 significa desaprobado.",
+          "La ecuación oficial es: Nota_Alemania = 1 + 3 x [(N_max - Nota) / (N_max - N_min)], donde N_max es 20 y N_min es la nota mínima aprobatoria de tu universidad (generalmente 11.0 o 10.5). Por ejemplo, con una nota vigesimal de 16.40 y mínima aprobatoria 11.0, obtienes 1 + 3 x [(20 - 16.40) / (20 - 11)] = 2.20, equivalente a 'Gut' (Bueno)."
+        ]
+      },
+      {
+        "id": "consejos-becas",
+        "heading": "4. Recomendaciones prácticas para postular a becas internacionales",
+        "paragraphs": [
+          "Los comités de becas como Fulbright, Chevening, DAAD y Erasmus Mundus conocen bien la rigurosidad del sistema vigesimal peruano. Por ello, tu expediente gana credibilidad cuando acompañas tu certificado de notas con una constancia oficial de orden de mérito emitida por tu facultad.",
+          "Un promedio de 15.5 en una universidad pública o privada exigente suele verse mejor evaluado si acreditas pertenecer al quinto o tercio superior de tu promoción, ya que el ranking contextualiza la dificultad real de tu carrera."
+        ],
+        "bullets": [
+          "Solicita siempre una constancia de orden de mérito (tercio, quinto o décimo superior) además del certificado de notas.",
+          "No alteres ni conviertas tus notas en el formulario si la plataforma indica 'enter grades on original scale'.",
+          "Revisa los requisitos específicos de cada beca: el mínimo habitual suele equivaler a un GPA de 3.00/4.00 (14.0 a 15.0 en Perú)."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "¿Cuál es el GPA mínimo habitual para becas de maestría en el extranjero?",
+        "answer": "La mayoría de universidades y becas competitivas solicitan un mínimo equivalente a 3.00 sobre 4.00, lo que en escala vigesimal peruana corresponde aproximadamente a un promedio ponderado acumulado de entre 14.00 y 15.00."
+      },
+      {
+        "question": "¿Qué diferencia hay entre una nota de 10.5 y 11.0 en la Fórmula Bávara?",
+        "answer": "Cambiar el denominador (20 - 10.5 = 9.5 frente a 20 - 11.0 = 9.0) modifica ligeramente la nota alemana resultante en unas pocas centésimas. Debes usar la mínima aprobatoria que figura literalmente en tu certificado oficial de estudios."
+      },
+      {
+        "question": "¿Qué es el sistema ECTS de Europa?",
+        "answer": "El European Credit Transfer and Accumulation System clasifica el rendimiento académico de los aprobados en letras estadísticas: A (mejor 10%), B (siguiente 25%), C (siguiente 30%), D (siguiente 25%), E (10% inferior aprobatorio) y F (reprobado)."
+      },
+      {
+        "question": "¿Necesito pagar una evaluación WES para todas las universidades?",
+        "answer": "No. Solo algunas universidades en Estados Unidos y Canadá exigen evaluación curso por curso de WES o ECE. Muchas otras revisan directamente tu certificado traducido junto con la leyenda de escala de tu universidad."
+      }
+    ]
+  }
+]

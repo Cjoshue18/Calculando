@@ -3,6 +3,7 @@
     "brand": "Calculando",
     "home": "Home",
     "tools": "Tools",
+    "guides": "Guides",
     "categoriesWord": "Categories",
     "tagline": "Fast calculations. No fluff.",
     "subtagline": "Web suite of engineering, financial, and academic tools.",
@@ -11,8 +12,7 @@
       "all": "All",
       "academic": "Academic",
       "finance": "Finance",
-      "time": "Time & Hours",
-      "dev": "Developers"
+      "time": "Time & Hours"
     },
     "history": "History",
     "clearHistory": "Clear history",
@@ -49,12 +49,13 @@
     "feature1Title": "Zero Latency (100% Client-Side)",
     "feature1Desc": "Formulas compute in memory in your browser using pure JavaScript. No waiting screens or external server calls.",
     "feature2Title": "Absolute Privacy",
-    "feature2Desc": "Your grades, scores and numerical data never travel to databases or analytics. Everything stays in your device's memory."
+    "feature2Desc": "Your grades, salaries, and calculation inputs are processed locally in your browser and never sent to external databases."
   },
   "footer": {
     "manifesto": "Essential, lightning-fast calculation tools for everyday tasks. Built with mathematical precision, zero fluff, and maximum browser execution speed.",
     "privacy": "100% private in-memory calculations (your grades and data never leave your device).",
     "tools": "Tools",
+    "guides": "Guides & Resources",
     "legal": "Legal & Privacy",
     "about": "About Us",
     "privacyPolicy": "Privacy Policy",
@@ -253,8 +254,11 @@
     "s3P1": "Calculando uses third-party advertising partners, including Google AdSense, to fund the server infrastructure of this free service. Google and its partners use cookies (such as the Google DART cookie) to serve ads to users based on their prior visits to this website or other websites across the Internet.",
     "s3P2": "Users may opt out of personalized advertising by visiting Google Ads Settings (https://adssettings.google.com) or via www.aboutads.info.",
     "s3P3": "Advertising cookies operate independently from Calculando's mathematical engines. At no point do advertising systems have access to your numeric grades, hours computations, or inputs.",
-    "s4Title": "4. Security & Data Protection",
-    "s4P1": "Because Calculando requires no accounts, passwords, or personal profiles, there is zero risk of credential leaks or unauthorized commercial data harvesting."
+    "s4Title": "4. Aggregated Web Analytics (Google Analytics 4)",
+    "s4P1": "Calculando uses Google Analytics 4 (GA4) solely to measure aggregate, anonymized traffic metrics (pages visited, session duration, device type, and approximate region) to improve the performance and quality of our calculation tools and educational guides.",
+    "s4P2": "Google Analytics 4 never receives the numeric values, grades, salaries, or inputs entered into any calculator.",
+    "s5Title": "5. Security & Data Protection",
+    "s5P1": "Because Calculando requires no accounts, passwords, or personal profiles, there is zero risk of credential leaks or unauthorized commercial data harvesting."
   },
   "termsPage": {
     "title": "Terms & Conditions of Use",
@@ -274,7 +278,7 @@
     "title": "About Calculando",
     "subtitle": "Useful, transparent, and direct calculation utilities.",
     "missionTitle": "Project Mission",
-    "missionText": "Calculando is an independent web suite dedicated to providing fast and straightforward mathematical and academic calculations. It was created to offer a clean alternative to conventional websites cluttered with intrusive ads and unnecessary filler text.",
+    "missionText": "Calculando is an independent web suite focused on delivering fast, accurate, and transparent mathematical, academic, and financial calculations. Each tool combines instant results with clear guides grounded in current regulations.",
     "privacyTitle": "Privacy and Local In-Browser Processing",
     "privacyText": "All mathematical operations run exclusively in your browser's local memory. None of your grades, scores, time logs, or inputs are ever transmitted to external servers or recorded in databases.",
     "accuracyTitle": "Transparency and Mathematical Rigor",

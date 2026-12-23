@@ -10,7 +10,7 @@ import {
   PiggyBank
 } from 'lucide-react';
 
-export type ToolCategory = 'all' | 'academic' | 'finance' | 'time' | 'dev';
+export type ToolCategory = 'all' | 'academic' | 'finance' | 'time';
 
 export interface ToolMetadata {
   id: string;

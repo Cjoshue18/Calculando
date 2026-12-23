@@ -99,6 +99,18 @@ export const PrivacyPage: React.FC = () => {
           <p>
             {t('privacyPage.s4P1')}
           </p>
+          <p className="text-xs text-slate-500 dark:text-zinc-400">
+            {t('privacyPage.s4P2')}
+          </p>
+        </section>
+
+        <section className="space-y-3 text-sm text-slate-700 dark:text-zinc-300 leading-relaxed">
+          <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+            {t('privacyPage.s5Title')}
+          </h2>
+          <p>
+            {t('privacyPage.s5P1')}
+          </p>
         </section>
       </div>
     </main>

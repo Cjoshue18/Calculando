@@ -1,0 +1,384 @@
+[
+  {
+    "slug": "renta-quinta-categoria-2026-uit-5500-sunat",
+    "title": "Impuesto a la Renta de 5ta Categoría 2026 en Perú: UIT de S/ 5,500, tramos y cálculo",
+    "seoTitle": "Renta de 5ta Categoría 2026 (UIT S/ 5,500): Tramos y Cálculo - Calculando",
+    "description": "Guía actualizada 2026 con el valor oficial de la UIT (S/ 5,500 según D.S. N.° 301-2025-EF). Sueldo mínimo afecto, deducción de 7 UIT, tramos del 8% al 30% y ejemplos resueltos.",
+    "category": "finance",
+    "readingTimeMinutes": 8,
+    "publishedAt": "2026-12-22",
+    "updatedAt": "2026-12-22",
+    "relatedToolSlug": "/calculadora-renta-quinta-categoria",
+    "relatedToolName": "Calculadora de Renta de 5ta Categoría",
+    "summary": "Con la UIT 2026 fijada en S/ 5,500, el umbral libre de impuestos sube a S/ 38,500 anuales. Revisa la tabla oficial de tramos SUNAT, el divisor mensual del Art. 40 y cómo deducir hasta 3 UIT adicionales.",
+    "sections": [
+      {
+        "id": "uit-2026-umbral",
+        "heading": "1. UIT 2026 de S/ 5,500 y sueldo mínimo afecto a 5ta categoría",
+        "paragraphs": [
+          "Mediante el Decreto Supremo N.° 301-2025-EF, el Ministerio de Economía y Finanzas fijó la Unidad Impositiva Tributaria (UIT) para el ejercicio fiscal 2026 en S/ 5,500.00 (un incremento de S/ 150 respecto a la UIT de S/ 5,350 vigente en 2025).",
+          "Según el Artículo 46 de la Ley del Impuesto a la Renta, todo trabajador dependiente en planilla goza de una deducción automática inafecta de 7 UIT anuales. Para 2026 esto equivale a S/ 38,500.00 libres de impuesto. En el régimen general (12 sueldos ordinarios + 2 gratificaciones + bonificación extraordinaria del 9% según Ley 30334, equivalente a un factor aproximado de 14.18 sueldos), solo comienzan a sufrir retención quienes perciben un sueldo bruto mensual superior a aproximadamente S/ 2,715."
+        ],
+        "callout": {
+          "title": "Comparativa rápida 2025 vs 2026",
+          "text": "Con la UIT 2025 (S/ 5,350) las 7 UIT eran S/ 37,450. Con la UIT 2026 (S/ 5,500) las 7 UIT suben a S/ 38,500, reduciendo ligeramente el impuesto retenido para todos los trabajadores en planilla."
+        }
+      },
+      {
+        "id": "tramos-2026",
+        "heading": "2. Escala progresiva acumulativa SUNAT 2026 (Art. 53 LIR)",
+        "paragraphs": [
+          "Una duda frecuente es si al subir de tramo se paga la tasa más alta sobre todo el sueldo. La respuesta es no: el impuesto es progresivo y acumulativo. Cada tasa porcentual se aplica únicamente sobre la porción de tu Renta Neta Imponible que cae dentro de ese tramo específico."
+        ],
+        "table": {
+          "caption": "Tramos oficiales de Impuesto a la Renta de 5ta Categoría 2026 (UIT = S/ 5,500)",
+          "headers": ["Tramo", "Rango en UIT", "Rango en Soles (2026)", "Tasa", "Impuesto máximo del tramo"],
+          "rows": [
+            ["Tramo 1", "Hasta 5 UIT", "De S/ 0 a S/ 27,500", "8%", "S/ 2,200.00"],
+            ["Tramo 2", "Más de 5 hasta 20 UIT", "De S/ 27,500 a S/ 110,000", "14%", "S/ 11,550.00"],
+            ["Tramo 3", "Más de 20 hasta 35 UIT", "De S/ 110,000 a S/ 192,500", "17%", "S/ 14,025.00"],
+            ["Tramo 4", "Más de 35 hasta 45 UIT", "De S/ 192,500 a S/ 247,500", "20%", "S/ 11,000.00"],
+            ["Tramo 5", "Más de 45 UIT", "Exceso sobre S/ 247,500", "30%", "Sin tope"]
+          ]
+        }
+      },
+      {
+        "id": "ejemplos-resueltos",
+        "heading": "3. Dos casos prácticos resueltos para 2026",
+        "paragraphs": [
+          "Caso A (Sueldo bruto de S/ 3,500 mensuales con gratificaciones): Ingresos brutos anuales proyectados = (12 x 3,500) + (2 x 3,500 x 1.09) = S/ 49,630.00. Restamos 7 UIT (S/ 38,500.00) y queda una Renta Neta Imponible de S/ 11,130.00. Todo ese monto cae en el Tramo 1 (8%), generando un impuesto anual de S/ 890.40, equivalente a una retención mensual promedio de S/ 74.20 (tasa efectiva real de 1.79%).",
+          "Caso B (Sueldo bruto de S/ 5,000 mensuales con gratificaciones): Ingresos brutos anuales proyectados = (12 x 5,000) + (2 x 5,000 x 1.09) = S/ 70,900.00. Restamos 7 UIT (S/ 38,500.00) y queda una Renta Neta Imponible de S/ 32,400.00. Los primeros S/ 27,500 pagan 8% (S/ 2,200.00) y el exceso de S/ 4,900 paga 14% (S/ 686.00). El impuesto anual total es S/ 2,886.00, lo que equivale a S/ 240.50 de retención mensual promedio (tasa efectiva real de 4.07%)."
+        ]
+      },
+      {
+        "id": "divisor-art-40",
+        "heading": "4. Por qué tu retención cambia según el mes del año (Art. 40)",
+        "paragraphs": [
+          "El área de Recursos Humanos no divide simplemente el impuesto anual entre 12 durante todo el año si recibes bonos, utilidades o aumentos. El Reglamento de la Ley del Impuesto a la Renta (Artículo 40) establece divisores fijos por trimestre para regularizar progresivamente cualquier variación en tus ingresos proyectados:"
+        ],
+        "table": {
+          "caption": "Procedimiento de retención mensual según el Art. 40 del Reglamento",
+          "headers": ["Mes de cálculo", "Retenciones previas que se descuentan", "Divisor"],
+          "rows": [
+            ["Enero, Febrero y Marzo", "Ninguna (proyección anual directa)", "Entre 12"],
+            ["Abril", "Retenciones de enero a marzo", "Entre 9"],
+            ["Mayo, Junio y Julio", "Retenciones de enero a abril", "Entre 8"],
+            ["Agosto", "Retenciones de enero a julio", "Entre 5"],
+            ["Setiembre, Octubre y Noviembre", "Retenciones de enero a agosto", "Entre 4"],
+            ["Diciembre", "Todas las retenciones de enero a noviembre", "Regularización final"]
+          ]
+        }
+      },
+      {
+        "id": "deduccion-3-uit",
+        "heading": "5. Gastos deducibles adicionales de hasta 3 UIT (S/ 16,500 en 2026)",
+        "paragraphs": [
+          "Si estás afecto a 5ta categoría puedes recuperar parte del impuesto pagado solicitando boleta electrónica con tu DNI en establecimientos formales. Para 2026 el tope adicional es de 3 UIT (S/ 16,500.00). SUNAT realiza el cálculo automático en su plataforma para devolución al cierre del ejercicio fiscal."
+        ],
+        "bullets": [
+          "Restaurantes, bares y hoteles: se deduce el 15% del importe pagado con boleta electrónica.",
+          "Servicios profesionales y oficios (recibos por honorarios): se deduce el 30% si se paga por medio bancarizado.",
+          "Servicios médicos y odontológicos (4ta categoría): se deduce el 30% con medio de pago bancarizado.",
+          "Alquiler de inmuebles: se deduce el 30% sustentado con recibo oficial de arrendamiento.",
+          "Aportes a EsSalud de trabajadores del hogar: se deduce el 100% del aporte pagado."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "¿Cuál es la UIT oficial de 2026 en el Perú?",
+        "answer": "La UIT vigente del 1 de enero al 31 de diciembre de 2026 es de S/ 5,500.00, aprobada mediante Decreto Supremo N.° 301-2025-EF."
+      },
+      {
+        "question": "¿Qué pasa si gané utilidades en marzo y me descontaron mucho en abril?",
+        "answer": "Las utilidades forman parte de la renta bruta anual y aumentan el impuesto proyectado. Como la empresa calcula el nuevo monto y lo reparte en los meses restantes con el divisor del Artículo 40, el descuento sube de forma escalonada."
+      },
+      {
+        "question": "¿Las gratificaciones y la CTS pagan Impuesto a la Renta de 5ta categoría?",
+        "answer": "Las gratificaciones legales de julio y diciembre sí están afectas a 5ta categoría. La CTS (Compensación por Tiempo de Servicios) está totalmente inafecta del Impuesto a la Renta."
+      },
+      {
+        "question": "¿Qué ocurre si trabajé para dos empleadores distintos en el mismo año?",
+        "answer": "Debes presentar una declaración jurada a tu empleador principal informando los ingresos y retenciones percibidos en el otro trabajo para que consolide la proyección y evites saldos pendientes al cierre anual."
+      },
+      {
+        "question": "¿Si me retuvieron de más durante el año, cómo pido devolución?",
+        "answer": "Puedes solicitar la devolución de oficio o de parte a través de SUNAT Operaciones en Línea (Clave SOL) durante el cronograma de regularización anual, vinculando tu Código de Cuenta Interbancario (CCI)."
+      }
+    ]
+  },
+  {
+    "slug": "guia-cts-2026-peru-calculo-fechas-retiro",
+    "title": "Guía CTS 2026 en Perú: cómo calcularla con RMV de S/ 1,230, fechas y retiro",
+    "seoTitle": "CTS 2026 en Perú: Cálculo (RMV S/ 1,230), Fechas y Retiro - Calculando",
+    "description": "Todo sobre el cálculo de CTS en mayo y noviembre 2026 bajo el D.S. N.° 001-97-TR y RMV de S/ 1,230 (Asignación Familiar S/ 123.00). Regímenes, casos resueltos y reglas de retiro.",
+    "category": "finance",
+    "readingTimeMinutes": 7,
+    "publishedAt": "2026-12-22",
+    "updatedAt": "2026-12-22",
+    "relatedToolSlug": "/calculadora-cts",
+    "relatedToolName": "Calculadora de CTS",
+    "summary": "Aprende a calcular tu depósito semestral de CTS paso a paso, qué conceptos entran en la Remuneración Computable con la RMV actualizada a S/ 1,230 y cómo verificar cuánto puedes retirar.",
+    "sections": [
+      {
+        "id": "fechas-cts",
+        "heading": "1. Qué es la CTS y cuáles son las fechas límite de depósito",
+        "paragraphs": [
+          "La Compensación por Tiempo de Servicios (CTS), regulada por el Texto Único Ordenado aprobado mediante D.S. N.° 001-97-TR, es un beneficio social que actúa como fondo de contingencia ante el desempleo para los trabajadores del régimen laboral de la actividad privada que laboran al menos 4 horas diarias en promedio.",
+          "Los empleadores deben depositar la CTS dos veces al año en la entidad financiera elegida por el trabajador: hasta el 15 de mayo (por el periodo laborado del 1 de noviembre al 30 de abril) y hasta el 15 de noviembre (por el periodo del 1 de mayo al 31 de octubre)."
+        ]
+      },
+      {
+        "id": "remuneracion-computable",
+        "heading": "2. Cómo construir tu Remuneración Computable en 2026",
+        "paragraphs": [
+          "La Remuneración Computable (RC) es la base sobre la que se calcula el depósito. Se integra sumando tres componentes principales: tu sueldo básico mensual, la asignación familiar si corresponde (equivalente al 10% de la RMV) y un sexto (1/6) de la última gratificación ordinaria percibida.",
+          "Desde el 1 de octubre de 2026, mediante el Decreto Supremo N.° 015-2026-TR, la Remuneración Mínima Vital (RMV) en el Perú se fijó en S/ 1,230.00 mensuales. Como consecuencia directa, la Asignación Familiar legal (Ley 25129) pasó a ser S/ 123.00 mensuales."
+        ],
+        "table": {
+          "caption": "Componentes de la Remuneración Computable (RC)",
+          "headers": ["Concepto", "Se incluye en RC", "Regla de cálculo"],
+          "rows": [
+            ["Sueldo básico mensual", "Sí", "Monto vigente al 30 de abril o 31 de octubre"],
+            ["Asignación familiar (Ley 25129)", "Sí", "10% de la RMV vigente (S/ 123.00 desde oct. 2026)"],
+            ["1/6 de última gratificación", "Sí", "Última gratificación ordinaria dividida entre 6"],
+            ["Bonificación extraordinaria 9%", "No", "No tiene carácter remunerativo para CTS"],
+            ["Horas extras o comisiones variables", "Sí (si son regulares)", "Promedio si se percibieron al menos 3 meses en el semestre"],
+            ["Movilidad supeditada a asistencia", "No", "Concepto no remunerativo por ley"]
+          ]
+        }
+      },
+      {
+        "id": "caso-resuelto",
+        "heading": "3. Fórmula semestral y ejemplo resuelto paso a paso",
+        "paragraphs": [
+          "Por cada mes calendario completo laborado dentro del semestre corresponde un doceavo de la Remuneración Computable (RC / 12). Por cada día adicional laborado en meses incompletos corresponde un treintavo de ese doceavo (RC / 360).",
+          "Ejemplo resuelto: Trabajador con sueldo básico de S/ 2,500.00, asignación familiar de S/ 123.00 y última gratificación ordinaria de S/ 2,623.00, que laboró los 6 meses completos del semestre. Sexto de gratificación = 2,623.00 / 6 = S/ 437.17. Remuneración Computable = 2,500.00 + 123.00 + 437.17 = S/ 3,060.17. Depósito CTS semestral = (3,060.17 / 12) x 6 = S/ 1,530.09."
+        ]
+      },
+      {
+        "id": "regimenes-laborales",
+        "heading": "4. Diferencias entre régimen general, pequeña y microempresa",
+        "paragraphs": [
+          "El derecho y el monto de la CTS dependen directamente del régimen laboral bajo el cual esté acreditada la empresa en el Registro Nacional de la Micro y Pequeña Empresa (REMYPE)."
+        ],
+        "table": {
+          "caption": "Beneficio de CTS según régimen empresarial en el Perú",
+          "headers": ["Régimen laboral", "Derecho a CTS", "Monto anual equivalente"],
+          "rows": [
+            ["Régimen General (D.L. 728)", "Sí (100%)", "1 Remuneración Computable por año (0.5 en mayo y 0.5 en nov.)"],
+            ["Pequeña Empresa (REMYPE)", "Sí (50%)", "15 remuneraciones diarias por año de servicio (tope 90 diarias)"],
+            ["Microempresa (REMYPE)", "No", "S/ 0.00 (no incluye derecho a CTS por ley)"],
+            ["Trabajadores part-time (< 4h/día)", "No", "S/ 0.00 (no alcanza jornada mínima legal)"]
+          ]
+        }
+      },
+      {
+        "id": "reglas-retiro",
+        "heading": "5. Disponibilidad y reglas de retiro de la cuenta CTS",
+        "paragraphs": [
+          "Bajo el régimen ordinario permanente (D.S. N.° 008-2011-TR), el trabajador puede disponer libremente del 100% del excedente que supere cuatro remuneraciones brutas intangibles. Por ejemplo, si tu sueldo bruto es S/ 2,500, tu fondo intangible es S/ 10,000; cualquier sol por encima de esa cifra puede retirarse en cualquier momento.",
+          "Adicionalmente, en los últimos años el Congreso ha aprobado leyes temporales de libre disponibilidad extraordinaria para permitir el retiro total de fondos. Verifica siempre con tu banco o entidad financiera si existe una ley extraordinaria vigente en el momento en que solicites el retiro."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "¿Cuál es la sanción si el empleador deposita la CTS fuera de fecha?",
+        "answer": "El retraso genera automáticamente intereses financieros moratorios desde el día siguiente al vencimiento (16 de mayo o 16 de noviembre), además de posibles multas administrativas por infracción grave ante SUNAFIL."
+      },
+      {
+        "question": "¿Puedo elegir libremente en qué banco o caja se deposita mi CTS?",
+        "answer": "Sí. Es derecho exclusivo del trabajador elegir la entidad financiera (banco, caja municipal o financiera) y la moneda (soles o dólares) en la que se abona su CTS, así como solicitar el traslado cuando lo considere conveniente."
+      },
+      {
+        "question": "¿Qué pasa si trabajé menos de un mes antes del cierre del semestre?",
+        "answer": "Si no completas al menos un mes calendario de servicios al 30 de abril o 31 de octubre, no se efectúa depósito en esa fecha; sin embargo, esos días trabajados se suman al semestre siguiente."
+      },
+      {
+        "question": "¿La CTS está sujeta a descuentos de AFP, ONP o Impuesto a la Renta?",
+        "answer": "No. El depósito de CTS es un beneficio intangible e inafecto: no se descuenta AFP, ONP ni Impuesto a la Renta de 5ta categoría."
+      },
+      {
+        "question": "¿Por qué conviene comparar tasas TREA antes de mover tu CTS?",
+        "answer": "Las cajas municipales y financieras suelen ofrecer tasas efectivas anuales (TREA) significativamente más altas que los bancos tradicionales para cuentas CTS en soles, con cobertura del Fondo de Seguro de Depósitos (FSD)."
+      }
+    ]
+  },
+  {
+    "slug": "igv-18-detracciones-spot-sunat-peru",
+    "title": "IGV 18% y detracciones SPOT de SUNAT: guía contable práctica con ejemplos",
+    "seoTitle": "IGV 18% y Detracciones SPOT SUNAT: Fórmula y Tasas - Calculando",
+    "description": "Aprende a agregar y desglosar correctamente el IGV (18%), por qué dividir entre 1.18 es obligatorio, tabla de tasas de detracción SPOT del Banco de la Nación y casos resueltos.",
+    "category": "finance",
+    "readingTimeMinutes": 6,
+    "publishedAt": "2026-12-22",
+    "updatedAt": "2026-12-22",
+    "relatedToolSlug": "/calculadora-igv-detracciones",
+    "relatedToolName": "Calculadora de IGV y Detracciones",
+    "summary": "Domina el desglose inverso del IGV en facturas peruanas, evita el error de restar 18% directo al total y conoce exactamente cuánto debes depositar al Banco de la Nación por concepto de detracción.",
+    "sections": [
+      {
+        "id": "composicion-igv",
+        "heading": "1. Cómo se compone el IGV en el Perú (16% + 2% IPM)",
+        "paragraphs": [
+          "El Impuesto General a las Ventas (IGV), regulado por el TUO aprobado mediante D.S. N.° 055-99-EF, grava la venta de bienes muebles, prestación de servicios, contratos de construcción y primera venta de inmuebles.",
+          "La tasa efectiva total del 18% está conformada por dos tributos: 16% correspondiente al IGV propiamente dicho y 2% correspondiente al Impuesto de Promoción Municipal (IPM). Ambos conceptos se muestran consolidados en las facturas y boletas electrónicas bajo el rótulo 'IGV (18%)'."
+        ]
+      },
+      {
+        "id": "error-desglose",
+        "heading": "2. Agregar vs desglosar IGV: por qué dividir entre 1.18",
+        "paragraphs": [
+          "Cuando tienes un precio base (subtotal sin impuesto), agregar el IGV es directo: Total = Base x 1.18. Sin embargo, cuando ya tienes el Total facturado y necesitas hallar la Base Imponible, el error más común es multiplicar el Total por 0.18 y restarlo.",
+          "Ese atajo es matemáticamente incorrecto porque el 18% se calculó originalmente sobre la Base (menor) y no sobre el Total (mayor). La operación contable exacta siempre es dividir entre 1.18: Base = Total / 1.18, e IGV = Total - Base."
+        ],
+        "callout": {
+          "title": "Prueba rápida con S/ 1,000",
+          "text": "Correcto: 1,000 / 1.18 = S/ 847.46 (base) + S/ 152.54 (IGV) = S/ 1,000.00. Incorrecto: 1,000 x 0.82 = S/ 820.00 (si le sumas 18% a 820 obtienes solo S/ 967.60, no 1,000)."
+        }
+      },
+      {
+        "id": "tasas-spot",
+        "heading": "3. Sistema de Detracciones SPOT: umbral de S/ 700 y principales tasas",
+        "paragraphs": [
+          "El Sistema de Pago de Obligaciones Tributarias (SPOT), regulado por el Decreto Legislativo N.° 940 y la Resolución de Superintendencia N.° 183-2004/SUNAT, obliga al cliente (adquirente) a retener un porcentaje del importe total facturado y depositarlo en la cuenta corriente del proveedor en el Banco de la Nación.",
+          "La detracción se aplica sobre el Importe Total Facturado (incluyendo IGV) y no sobre la base imponible sola. Para la gran mayoría de servicios del Anexo 3, la obligación se activa cuando el monto total de la factura supera los S/ 700.00."
+        ],
+        "table": {
+          "caption": "Principales tasas referenciales de detracción SPOT (SUNAT)",
+          "headers": ["Actividad / servicio", "Tasa SPOT", "Umbral habitual"],
+          "rows": [
+            ["Demás servicios gravados con IGV (consultoría, TI, diseño)", "12%", "Mayor a S/ 700.00"],
+            ["Mantenimiento y reparación de bienes muebles", "12%", "Mayor a S/ 700.00"],
+            ["Arrendamiento de bienes muebles e inmuebles", "10%", "Mayor a S/ 700.00"],
+            ["Comisión mercantil e intermediación laboral", "10% - 12%", "Mayor a S/ 700.00"],
+            ["Contratos de construcción", "4%", "Mayor a S/ 700.00"],
+            ["Transporte de bienes por vía terrestre", "4%", "Mayor a S/ 400.00"]
+          ]
+        }
+      },
+      {
+        "id": "ejemplos-facturacion",
+        "heading": "4. Ejemplos resueltos de facturación con detracción",
+        "paragraphs": [
+          "Ejemplo 1 (Factura de consultoría de software por S/ 1,500.00 totales, tasa 12%): Base Imponible = 1,500 / 1.18 = S/ 1,271.19. IGV (18%) = S/ 228.81. Como el total supera S/ 700, aplica detracción del 12%: 1,500 x 0.12 = S/ 180.00 depositados al Banco de la Nación. El cliente transfiere S/ 1,320.00 netos a la cuenta comercial del proveedor.",
+          "Ejemplo 2 (Servicio de construcción por S/ 5,000.00 + IGV, tasa 4%): Base Imponible = S/ 5,000.00. IGV (18%) = S/ 900.00. Total Facturado = S/ 5,900.00. Detracción (4% sobre S/ 5,900.00) = S/ 236.00 (redondeado al entero según norma de SUNAT). Pago directo al proveedor = S/ 5,664.00."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "¿La detracción se redondea a enteros al depositar en el Banco de la Nación?",
+        "answer": "Sí. Conforme a la normativa de SUNAT, el importe de la detracción a depositar en el Banco de la Nación se redondea al número entero sin céntimos (fracción de 0.50 o más sube al entero superior)."
+      },
+      {
+        "question": "¿Qué ocurre si el cliente no deposita la detracción dentro del plazo?",
+        "answer": "El adquirente pierde temporalmente el derecho a utilizar el crédito fiscal del IGV de esa factura en el periodo correspondiente hasta que regularice el depósito y el pago de la multa aplicable."
+      },
+      {
+        "question": "¿Para qué se puede usar el dinero depositado en la cuenta de detracciones?",
+        "answer": "El proveedor puede utilizar esos fondos exclusivamente para pagar tributos, multas, aportes a EsSalud, ONP y demás obligaciones administradas por SUNAT. Si existen excedentes acumulados, es posible solicitar su liberación periódica."
+      },
+      {
+        "question": "¿Los recibos por honorarios profesionales (4ta categoría) pagan IGV o detracción?",
+        "answer": "No. Los recibos por honorarios por servicios independientes no están gravados con IGV ni sujetos a detracción SPOT. Pueden estar sujetos a retención de 8% por Renta de 4ta Categoría si superan S/ 1,500."
+      },
+      {
+        "question": "¿Quién tiene la obligación principal de depositar la detracción?",
+        "answer": "La obligación recae en el adquirente o usuario del servicio (quien paga la factura). No obstante, si el proveedor recibe el 100% del monto por error, debe efectuar la autodetracción dentro del plazo legal."
+      }
+    ]
+  },
+  {
+    "slug": "tea-vs-tcea-prestamos-bancos-peru-sbs",
+    "title": "TEA vs TCEA en préstamos bancarios del Perú: guía SBS y sistema francés",
+    "seoTitle": "Diferencia entre TEA, TEM y TCEA en Bancos del Perú (SBS) - Calculando",
+    "description": "Aprende cómo convertir TEA a TEM sin errores, qué incluye la TCEA según la SBS, cómo funciona el seguro de desgravamen y cómo ahorrar miles de soles con prepagos.",
+    "category": "finance",
+    "readingTimeMinutes": 7,
+    "publishedAt": "2026-12-22",
+    "updatedAt": "2026-12-22",
+    "relatedToolSlug": "/calculadora-tea-tcea",
+    "relatedToolName": "Calculadora TEA / TCEA",
+    "summary": "No elijas un préstamo solo por su TEA. Entiende cómo se calcula la cuota real en el sistema francés, por qué la TCEA es la única métrica comparable y cómo aplicar pagos anticipados a tu favor.",
+    "sections": [
+      {
+        "id": "tea-vs-tcea",
+        "heading": "1. Diferencia exacta entre TEA, TEM y TCEA (Normativa SBS)",
+        "paragraphs": [
+          "En el sistema financiero peruano supervisado por la Superintendencia de Banca, Seguros y AFP (SBS), los bancos, cajas municipales y financieras están obligados a informar tres tasas distintas en la Hoja Resumen de todo crédito o préstamo personal:",
+          "La TEA (Tasa Efectiva Anual) refleja únicamente el costo del interés puro sobre el dinero prestado en un año. La TEM (Tasa Efectiva Mensual) es su equivalente compuesto para un mes. Finalmente, la TCEA (Tasa de Costo Efectivo Anual) integra la TEA más todos los costos obligatorios adicionales: seguro de desgravamen, comisiones de envío físico de estado de cuenta, portes y seguros del bien."
+        ],
+        "table": {
+          "caption": "Qué incluye cada tasa financiera en el Perú",
+          "headers": ["Indicador", "Interés del préstamo", "Seguro desgravamen", "Comisiones y gastos", "Útil para comparar bancos"],
+          "rows": [
+            ["TEA", "Sí", "No", "No", "No (incompleta)"],
+            ["TEM", "Sí (mensual)", "No", "No", "Solo para armar cuotas"],
+            ["TCEA", "Sí", "Sí", "Sí", "Sí (costo real total)"]
+          ]
+        }
+      },
+      {
+        "id": "conversion-exponencial",
+        "heading": "2. Por qué dividir la TEA entre 12 es un error matemático",
+        "paragraphs": [
+          "Muchas personas intentan estimar el interés mensual de un préstamo con TEA del 24% dividiendo 24 / 12 = 2%. Ese cálculo es incorrecto porque los bancos peruanos operan con interés compuesto (efectivo), no con interés simple (nominal).",
+          "La fórmula financiera exacta aprobada por la SBS es exponencial: TEM = (1 + TEA)^(1/12) - 1. Para una TEA de 24%, la TEM correcta es (1.24)^(1/12) - 1 = 1.8088% mensual, no 2.00%. Usar la división lineal sobreestima los intereses reales mes a mes."
+        ]
+      },
+      {
+        "id": "sistema-frances",
+        "heading": "3. Cómo funciona el sistema de amortización francés y el plazo",
+        "paragraphs": [
+          "Los préstamos personales, vehiculares e hipotecarios en el Perú utilizan mayoritariamente el sistema de amortización francés (cuota constante). En este método, la suma de capital más interés permanece igual cada mes, pero su composición interna cambia.",
+          "Durante los primeros meses el saldo deudor es elevado, de modo que la mayor parte de tu cuota cubre intereses y una fracción menor reduce la deuda principal. Conforme avanzas en el cronograma, ocurre lo inverso. Por eso, extender el plazo de 12 a 36 meses reduce la cuota mensual pero multiplica fuertemente el interés total pagado."
+        ],
+        "table": {
+          "caption": "Impacto del plazo en un préstamo de S/ 10,000 con TEA de 24% (sin seguros)",
+          "headers": ["Plazo", "Cuota base mensual", "Total pagado", "Intereses totales"],
+          "rows": [
+            ["12 meses", "S/ 935.22", "S/ 11,222.64", "S/ 1,222.64"],
+            ["24 meses", "S/ 519.12", "S/ 12,458.88", "S/ 2,458.88"],
+            ["36 meses", "S/ 381.90", "S/ 13,748.40", "S/ 3,748.40"]
+          ]
+        }
+      },
+      {
+        "id": "prepago-sbs",
+        "heading": "4. Derecho al pago anticipado (prepago): reducir cuota vs reducir plazo",
+        "paragraphs": [
+          "Por reglamento de la SBS, todo cliente tiene derecho a realizar pagos anticipados totales o parciales en cualquier momento y sin penalidad ni comisión. Al efectuar un abono extraordinario mayor a dos cuotas, el banco debe permitirte elegir entre dos opciones:",
+          "Reducir el monto de la cuota futura (manteniendo la misma fecha de fin) te brinda mayor liquidez mensual inmediata. Reducir el plazo (manteniendo una cuota parecida) elimina las últimas cuotas y te genera el mayor ahorro posible en intereses y seguro de desgravamen."
+        ],
+        "bullets": [
+          "Si tienes ingresos extra (gratificación o bono), solicita expresamente 'pago anticipado con reducción de plazo'.",
+          "Revisa que el banco aplique el abono directamente al capital y no como 'adelanto de cuotas'."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "¿Cuál es la diferencia entre 'pago anticipado' y 'adelanto de cuotas'?",
+        "answer": "El pago anticipado reduce directamente el capital adeudado y descuenta intereses futuros. El adelanto de cuotas solo paga por adelantado cuotas completas del cronograma original sin ahorrar intereses."
+      },
+      {
+        "question": "¿Cómo se calcula el seguro de desgravamen cada mes?",
+        "answer": "Es una tasa mensual (usualmente entre 0.05% y 0.12%) multiplicada sobre el saldo de capital insoluto de ese mes. A medida que tu deuda baja, el costo del seguro también disminuye."
+      },
+      {
+        "question": "¿Si mi crédito tiene una TEA baja pero seguros altos, conviene?",
+        "answer": "No necesariamente. Siempre debes verificar la TCEA (Tasa de Costo Efectivo Anual) en la Hoja Resumen; si una entidad cobra comisiones o seguros más caros, su TCEA será superior."
+      },
+      {
+        "question": "¿Puedo reemplazar el seguro de desgravamen del banco por uno propio?",
+        "answer": "Sí. La normativa de la SBS permite endosar una póliza de seguro de vida equivalente contratada con otra aseguradora autorizada, siempre que cumpla las coberturas mínimas exigidas."
+      },
+      {
+        "question": "¿Qué ocurre con la cuota si pago en una fecha posterior al vencimiento?",
+        "answer": "Se generan intereses moratorios o penalidades por retraso según el tarifario contractual, además de un posible impacto negativo en tu reporte en las centrales de riesgo."
+      }
+    ]
+  }
+]

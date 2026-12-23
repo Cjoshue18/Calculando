@@ -109,6 +109,11 @@ export const TeaCalculatorPage: React.FC = () => {
             : 'El prestatario paga una cuota mensual aproximada de S/ 472. El costo total en intereses y seguros durante el año es de ~S/ 650.',
         }}
         faqs={faqs}
+        relatedGuide={{
+          slug: '/guias/tea-vs-tcea-prestamos-bancos-peru-sbs',
+          title: 'TEA vs TCEA en préstamos bancarios del Perú: guía SBS',
+          summary: 'Conversión exponencial a TEM, amortización francesa, seguro de desgravamen y derecho al pago anticipado.',
+        }}
       />
     </ToolLayout>
   );

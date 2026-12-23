@@ -2,8 +2,8 @@ export type CtsPeriod = 'mayo' | 'noviembre';
 
 export interface CtsInput {
   baseSalary: number; // Sueldo básico mensual (S/)
-  hasFamilyAllowance?: boolean; // ¿Percibe asignación familiar? (10% RMV = S/ 102.50)
-  familyAllowanceAmount?: number; // Monto asignación familiar (default 102.50)
+  hasFamilyAllowance?: boolean; // ¿Percibe asignación familiar? (10% RMV = S/ 123.00)
+  familyAllowanceAmount?: number; // Monto asignación familiar (default 123.00)
   lastGratification?: number; // Monto de la última gratificación recibida
   workedMonths?: number; // Meses completos trabajados en el semestre (0 a 6)
   workedDays?: number; // Días adicionales trabajados (0 a 29)

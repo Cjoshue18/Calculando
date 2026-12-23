@@ -109,6 +109,11 @@ export const FinalGradePage: React.FC = () => {
             : 'El estudiante requiere una calificación mínima de 10.25 (o 11 si el examen no tiene decimales) para aprobar la materia.',
         }}
         faqs={faqs}
+        relatedGuide={{
+          slug: '/guias/como-calcular-nota-final-redondeo-universidades-peru',
+          title: 'Cómo calcular tu nota final y reglas de redondeo en universidades del Perú',
+          summary: 'Escala vigesimal, diferencias entre 10.5 y 11 en actas, examen sustitutorio y tabla de escenarios resueltos.',
+        }}
       />
     </ToolLayout>
   );

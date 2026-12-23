@@ -1,7 +1,7 @@
 import { CtsInput, CtsResult } from './types';
 
-export const RMV_PERU_2026 = 1025; // Remuneración Mínima Vital S/ 1,025
-export const DEFAULT_ASIGNACION_FAMILIAR = 102.50; // 10% RMV
+export const RMV_PERU_2026 = 1230; // Remuneración Mínima Vital vigente desde oct. 2026: S/ 1,230 (D.S. N.° 015-2026-TR)
+export const DEFAULT_ASIGNACION_FAMILIAR = 123.00; // 10% RMV
 
 export function calculateCts(input: CtsInput): CtsResult {
   const baseSalary = Math.max(0, input.baseSalary || 0);

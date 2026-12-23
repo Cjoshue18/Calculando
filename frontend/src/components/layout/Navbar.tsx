@@ -100,7 +100,6 @@ export const Navbar: React.FC = () => {
                         { id: 'academic' as const, label: t('common.categories.academic') },
                         { id: 'finance' as const, label: t('common.categories.finance') },
                         { id: 'time' as const, label: t('common.categories.time') },
-                        { id: 'dev' as const, label: t('common.categories.dev') },
                       ].map((cat) => (
                         <button
                           key={cat.id}
@@ -172,6 +171,17 @@ export const Navbar: React.FC = () => {
                   </div>
                 )}
               </div>
+
+              <Link
+                to="/guias"
+                className={`px-3 py-1.5 rounded-full transition-colors ${
+                  location.pathname.startsWith('/guias')
+                    ? 'text-white bg-zinc-800'
+                    : 'text-zinc-400 hover:text-white hover:bg-zinc-900'
+                }`}
+              >
+                {t('common.guides')}
+              </Link>
 
               <Link
                 to="/sobre-nosotros"
@@ -252,6 +262,13 @@ export const Navbar: React.FC = () => {
               {t('common.home')}
             </Link>
             <Link
+              to="/guias"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block px-3 py-2 rounded-xl text-sm font-medium text-zinc-200 hover:bg-zinc-900"
+            >
+              {t('common.guides')}
+            </Link>
+            <Link
               to="/sobre-nosotros"
               onClick={() => setMobileMenuOpen(false)}
               className="block px-3 py-2 rounded-xl text-sm font-medium text-zinc-200 hover:bg-zinc-900"
@@ -263,7 +280,6 @@ export const Navbar: React.FC = () => {
                 { id: 'academic' as const, label: t('common.categories.academic') },
                 { id: 'finance' as const, label: t('common.categories.finance') },
                 { id: 'time' as const, label: t('common.categories.time') },
-                { id: 'dev' as const, label: t('common.categories.dev') },
               ].map((cat) => {
                 const toolsInCat = toolRegistry.filter((t) => t.category === cat.id);
                 if (toolsInCat.length === 0) return null;

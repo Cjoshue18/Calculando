@@ -1,0 +1,86 @@
+[
+  {
+    "slug": "calculo-horas-extras-jornada-laboral-peru",
+    "title": "Cómo sumar horas, convertir minutos a decimales y calcular horas extras en Perú",
+    "seoTitle": "Horas extras (25% y 35%) y conversión a horas decimales en Perú - Calculando",
+    "description": "Tabla rápida de minutos a horas decimales, aritmética sexagesimal (base 60), jornada laboral de 8h/48h (D.S. N.° 007-2002-TR) y cálculo exacto de sobretasas del 25% y 35%.",
+    "category": "time",
+    "readingTimeMinutes": 6,
+    "publishedAt": "2026-12-22",
+    "updatedAt": "2026-12-22",
+    "relatedToolSlug": "/sumador-horas-minutos",
+    "relatedToolName": "Sumador y Restador de Horas",
+    "summary": "Evita errores de pago en planillas y recibos freelance. Aprende a convertir correctamente del sistema sexagesimal (base 60) al decimal (base 10) y calcula tus horas extras según la ley laboral peruana.",
+    "sections": [
+      {
+        "id": "sexagesimal-vs-decimal",
+        "heading": "1. Por qué 7 horas y 30 minutos no equivale a 7.30 horas",
+        "paragraphs": [
+          "El reloj y los registros de asistencia funcionan en el sistema sexagesimal (base 60): una hora tiene 60 minutos y un minuto tiene 60 segundos. Sin embargo, las hojas de cálculo, las planillas de remuneraciones y los sistemas de facturación por hora operan en sistema decimal (base 10).",
+          "Si multiplicas 7.30 por tu tarifa por hora estarías descontando injustamente 12 minutos en cada turno. La conversión matemática correcta es: Horas Decimales = Horas + (Minutos / 60) + (Segundos / 3600). Así, 7 horas y 30 minutos equivalen exactamente a 7.50 horas decimales."
+        ],
+        "table": {
+          "caption": "Tabla rápida de conversión de minutos a horas decimales",
+          "headers": ["Minutos", "Fracción de hora", "Equivalente decimal", "Ejemplo con 8 horas"],
+          "rows": [
+            ["5 min", "5 / 60", "0.08 h", "8.08 h"],
+            ["10 min", "10 / 60", "0.17 h", "8.17 h"],
+            ["15 min", "15 / 60", "0.25 h", "8.25 h"],
+            ["20 min", "20 / 60", "0.33 h", "8.33 h"],
+            ["30 min", "30 / 60", "0.50 h", "8.50 h"],
+            ["40 min", "40 / 60", "0.67 h", "8.67 h"],
+            ["45 min", "45 / 60", "0.75 h", "8.75 h"],
+            ["50 min", "50 / 60", "0.83 h", "8.83 h"]
+          ]
+        }
+      },
+      {
+        "id": "jornada-horas-extras",
+        "heading": "2. Jornada ordinaria y sobretasas de horas extras (D.S. N.° 007-2002-TR)",
+        "paragraphs": [
+          "En el Perú, el TUO de la Ley de Jornada de Trabajo, Horario y Trabajo en Sobretiempo (D.S. N.° 007-2002-TR) fija una jornada ordinaria máxima de 8 horas diarias o 48 horas semanales. Todo tiempo laborado en exceso fuera de ese horario constituye trabajo en sobretiempo (horas extras) y debe remunerarse con recargo legal.",
+          "La ley establece dos tramos de sobretasa: las dos primeras horas extras del día se pagan con un recargo mínimo del 25% sobre el valor de la hora ordinaria, y a partir de la tercera hora extra en adelante se aplica un recargo mínimo del 35%."
+        ]
+      },
+      {
+        "id": "ejemplo-horas-extras",
+        "heading": "3. Ejemplo resuelto de cálculo de horas extras",
+        "paragraphs": [
+          "Supongamos un trabajador con sueldo mensual de S/ 2,400.00 en jornada ordinaria de 8 horas diarias (sin asignación familiar). Valor día = 2,400 / 30 = S/ 80.00. Valor hora ordinaria = 80 / 8 = S/ 10.00.",
+          "Si un día trabaja 3 horas y 30 minutos adicionales (3.50 horas decimales): Las 2 primeras horas se pagan a S/ 10.00 x 1.25 = S/ 12.50 cada una (subtotal S/ 25.00). La restante 1.50 horas se pagan a S/ 10.00 x 1.35 = S/ 13.50 cada una (subtotal S/ 20.25). El pago total por las 3h 30m de sobretiempo es exactamente S/ 45.25."
+        ]
+      },
+      {
+        "id": "jornada-nocturna",
+        "heading": "4. Trabajo en horario nocturno y turnos que cruzan la medianoche",
+        "paragraphs": [
+          "La ley peruana define como jornada nocturna el tiempo laborado entre las 10:00 p.m. (22:00) y las 6:00 a.m. (06:00). El trabajador en horario nocturno no puede percibir una remuneración inferior a la Remuneración Mínima Vital vigente (S/ 1,230.00 desde octubre de 2026) con una sobretasa del 35%, es decir, un piso legal de S/ 1,660.50 mensuales.",
+          "Al calcular la duración de un turno que cruza la medianoche (por ejemplo, de 22:30 a 06:15), se aplica aritmética modular de 24 horas: primero se suman los minutos hasta las 24:00 (1h 30m) y luego el tramo del día siguiente (6h 15m), obteniendo 7 horas y 45 minutos (7.75 horas decimales) antes de descontar la pausa de refrigerio."
+        ],
+        "bullets": [
+          "El tiempo de refrigerio (mínimo 45 minutos) no forma parte de la jornada ordinaria de trabajo.",
+          "El trabajo en sobretiempo es voluntario salvo casos justificados de fuerza mayor o emergencia.",
+          "Las empresas pueden compensar horas extras con descanso equivalente si existe acuerdo escrito previo."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "¿El personal de dirección o confianza tiene derecho a pago de horas extras?",
+        "answer": "Por regla general, el personal de dirección, los trabajadores de confianza no sujetos a fiscalización inmediata y quienes prestan servicios intermitentes están excluidos de la jornada máxima y del pago de horas extras."
+      },
+      {
+        "question": "¿Si mi contrato es de 8 horas y hago 45 minutos de almuerzo, cuántas horas estoy en la oficina?",
+        "answer": "Como el refrigerio legal mínimo de 45 minutos no se computa dentro de la jornada efectiva de 8 horas, el lapso total entre ingreso y salida suele ser de 8 horas y 45 minutos."
+      },
+      {
+        "question": "¿Cómo se calcula el valor de la hora ordinaria en el Perú?",
+        "answer": "Se divide la remuneración computable mensual (sueldo básico más asignación familiar si corresponde) entre 30 días calendario, y ese resultado se divide entre las horas de la jornada diaria (normalmente 8 horas)."
+      },
+      {
+        "question": "¿Puedo sumar directamente minutos en Excel?",
+        "answer": "Solo si usas el formato personalizado [h]:mm:ss. Si ingresas horas con punto decimal (ej. 1.45 para 1h 45m), Excel los tratará como base 100 y devolverá un resultado incorrecto."
+      }
+    ]
+  }
+]

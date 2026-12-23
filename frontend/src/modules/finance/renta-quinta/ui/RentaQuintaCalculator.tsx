@@ -220,7 +220,7 @@ export const RentaQuintaCalculator: React.FC = () => {
                   onChange={(e) => setUitValue(Number(e.target.value))}
                   className="w-full px-3 py-2 bg-slate-50 dark:bg-zinc-950 border border-slate-300 dark:border-zinc-700 rounded-lg text-xs font-mono font-medium text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-[#5d95b3]"
                 >
-                  <option value={5150}>UIT 2026 - S/ 5,150</option>
+                  <option value={5500}>UIT 2026 - S/ 5,500</option>
                   <option value={5350}>UIT 2025 - S/ 5,350</option>
                   <option value={5150}>UIT 2024 - S/ 5,150</option>
                 </select>
@@ -378,7 +378,7 @@ export const RentaQuintaCalculator: React.FC = () => {
             Transparencia Matemática y Legal
           </div>
           <h3 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">
-            📐 Formulación Oficial SUNAT (Art. 46 y 53 de la Ley del Impuesto a la Renta)
+            Formulación Oficial SUNAT (Art. 46 y 53 de la Ley del Impuesto a la Renta)
           </h3>
           <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">
             Cálculo progresivo por tramos escalonados según el valor de la Unidad Impositiva Tributaria (UIT):

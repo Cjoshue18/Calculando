@@ -3,6 +3,7 @@
     "brand": "Calculando",
     "home": "Inicio",
     "tools": "Herramientas",
+    "guides": "Guías",
     "categoriesWord": "Categorías",
     "tagline": "Cálculos rápidos. Sin rodeos.",
     "subtagline": "Suite web de herramientas de ingeniería, finanzas y cálculo académico.",
@@ -11,8 +12,7 @@
       "all": "Todas",
       "academic": "Académico",
       "finance": "Finanzas",
-      "time": "Tiempo & Horas",
-      "dev": "Desarrolladores"
+      "time": "Tiempo & Horas"
     },
     "history": "Historial",
     "clearHistory": "Limpiar historial",
@@ -49,12 +49,13 @@
     "feature1Title": "Cero Latencia (100% Client-Side)",
     "feature1Desc": "Las fórmulas se computan en memoria en tu navegador con JavaScript puro. Sin pantallas de espera ni llamadas a servidores externos.",
     "feature2Title": "Privacidad Absoluta",
-    "feature2Desc": "Tus notas, calificaciones o cálculos numéricos nunca viajan a bases de datos ni servicios de analítica. Todo reside en tu memoria RAM."
+    "feature2Desc": "Tus notas, sueldos y variables de cálculo se procesan localmente en tu navegador y nunca se envían a bases de datos externas."
   },
   "footer": {
     "manifesto": "Herramientas de cálculo rápido y esencial para el día a día. Desarrollado con precisión matemática, cero rodeos y máxima velocidad de ejecución en tu navegador.",
     "privacy": "Cálculos en memoria 100% privados (tus notas y datos no salen de tu dispositivo).",
     "tools": "Herramientas",
+    "guides": "Guías y Recursos",
     "legal": "Legal y Privacidad",
     "about": "Sobre nosotros",
     "privacyPolicy": "Política de Privacidad",
@@ -253,8 +254,11 @@
     "s3P1": "Calculando utiliza servicios publicitarios de terceros, incluyendo Google AdSense, para sustentar los costes de infraestructura del servicio gratuito. Google y sus empresas colaboradoras utilizan cookies (incluida la cookie DART de Google) para mostrar anuncios a los usuarios según sus visitas previas a este u otros sitios web.",
     "s3P2": "Los usuarios pueden inhabilitar el uso de cookies para publicidad personalizada accediendo a la Configuración de Anuncios de Google (https://adssettings.google.com) o a través del sitio web www.aboutads.info.",
     "s3P3": "Las cookies de publicidad operan independientemente de los motores de cálculo numérico de Calculando. En ningún momento los sistemas publicitarios tienen acceso a tus notas, cómputos de horas o variables introducidas en las herramientas.",
-    "s4Title": "4. Seguridad y Confidencialidad",
-    "s4P1": "Al no existir base de datos de usuarios ni cuentas de inicio de sesión, no existe riesgo de filtraciones de contraseñas ni recopilación de perfiles comerciales."
+    "s4Title": "4. Analítica Web Agregada (Google Analytics 4)",
+    "s4P1": "Calculando utiliza Google Analytics 4 (GA4) únicamente para medir métricas agregadas y anonimizadas de tráfico (páginas visitadas, duración de sesión, tipo de dispositivo y país aproximado) con el fin de mejorar el rendimiento y la calidad de nuestras herramientas y guías educativas.",
+    "s4P2": "Google Analytics 4 nunca recibe los valores numéricos, notas, sueldos ni variables que introduces dentro de las calculadoras.",
+    "s5Title": "5. Seguridad y Confidencialidad",
+    "s5P1": "Al no existir base de datos de usuarios ni cuentas de inicio de sesión, no existe riesgo de filtraciones de contraseñas ni recopilación de perfiles comerciales."
   },
   "termsPage": {
     "title": "Términos y Condiciones de Uso",
@@ -274,7 +278,7 @@
     "title": "Sobre Calculando",
     "subtitle": "Herramientas de cálculo útiles, transparentes y sin rodeos.",
     "missionTitle": "Propósito del Proyecto",
-    "missionText": "Calculando es una suite web independiente enfocada en proveer cálculos matemáticos y académicos rápidos y sin rodeos. Nació con la finalidad de ofrecer una alternativa limpia frente a los sitios web convencionales que se encuentran saturados de anuncios invasivos y textos de relleno innecesarios.",
+    "missionText": "Calculando es una suite web independiente enfocada en proveer cálculos matemáticos, académicos y financieros rápidos, precisos y explicados paso a paso. Cada herramienta combina resultados inmediatos con guías claras respaldadas por la normativa vigente.",
     "privacyTitle": "Privacidad y Procesamiento en el Navegador",
     "privacyText": "Todas las operaciones aritméticas se computan directamente en la memoria local de tu dispositivo. Tus notas, datos y cálculos nunca viajan a servidores externos ni se registran en bases de datos.",
     "accuracyTitle": "Transparencia y Rigor Matemático",

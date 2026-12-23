@@ -1,6 +1,6 @@
 import { RentaQuintaInput, RentaQuintaResult, TaxBracketResult } from './types';
 
-export const DEFAULT_UIT_2026 = 5150; // S/. 5,150
+export const DEFAULT_UIT_2026 = 5500; // UIT 2026 oficial: S/ 5,500 (D.S. N.° 301-2025-EF)
 
 export function calculateRentaQuinta(input: RentaQuintaInput): RentaQuintaResult {
   const salary = Math.max(0, input.monthlySalary || 0);

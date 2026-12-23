@@ -105,6 +105,11 @@ export const HoursCalculatorPage: React.FC = () => {
             : 'El total acumulado es 25 horas y 50 minutos, equivalente a 25.83 horas decimales para el cálculo de haberes.',
         }}
         faqs={faqs}
+        relatedGuide={{
+          slug: '/guias/calculo-horas-extras-jornada-laboral-peru',
+          title: 'Sumar horas, conversión a decimales y cálculo de horas extras en Perú',
+          summary: 'Tabla de minutos a horas decimales, sobretasas de 25% y 35% y jornada nocturna con RMV de S/ 1,230.',
+        }}
       />
     </ToolLayout>
   );

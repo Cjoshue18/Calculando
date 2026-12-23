@@ -1,6 +1,6 @@
 export interface RentaQuintaInput {
   monthlySalary: number; // Sueldo bruto mensual (S/)
-  uitValue?: number; // Valor de la UIT (default S/ 5,150)
+  uitValue?: number; // Valor de la UIT (default S/ 5,500)
   hasGratifications?: boolean; // ¿Percibe 2 gratificaciones al año (Julio y Diciembre)?
   additionalDeductionUit?: number; // Gastos deducibles adicionales (hasta 3 UIT)
 }

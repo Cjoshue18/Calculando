@@ -1,6 +1,13 @@
-import { useState } from 'react';
-import { BookOpen, HelpCircle, ChevronDown, CheckCircle2, FileText } from 'lucide-react';
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { BookOpen, HelpCircle, ChevronDown, CheckCircle2, FileText, ArrowRight } from 'lucide-react';
 import { FAQItem } from '@/components/seo/SEOHead';
+
+export interface RelatedGuideInfo {
+  slug: string;
+  title: string;
+  summary: string;
+}
 
 export interface EducationalSectionProps {
   badge?: string;
@@ -21,6 +28,7 @@ export interface EducationalSectionProps {
     conclusion: string;
   };
   faqs: FAQItem[];
+  relatedGuide?: RelatedGuideInfo;
 }
 
 export const ToolEducationalSection: React.FC<EducationalSectionProps> = ({
@@ -30,19 +38,14 @@ export const ToolEducationalSection: React.FC<EducationalSectionProps> = ({
   regulatoryFramework,
   workedExample,
   faqs,
+  relatedGuide,
 }) => {
-  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
-
-  const toggleFaq = (index: number) => {
-    setOpenFaqIndex((prev) => (prev === index ? null : index));
-  };
-
   return (
     <section className="mt-10 space-y-8 border-t border-slate-200 dark:border-zinc-800 pt-8">
       {/* Section Header */}
       <div className="max-w-3xl">
         <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-100 dark:bg-zinc-800 text-[#234968] dark:text-[#5d95b3] text-xs font-mono font-semibold tracking-wide uppercase mb-3">
-          <BookOpen className="w-3.5 h-3.5" />
+          <BookOpen className="w-3.5 h-3.5" strokeWidth={1.5} />
           <span>{badge}</span>
         </div>
         <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
@@ -60,7 +63,7 @@ export const ToolEducationalSection: React.FC<EducationalSectionProps> = ({
           <div>
             <div className="flex items-center gap-2 mb-3">
               <div className="p-2 rounded-md bg-[#f0f6f9] dark:bg-[#13222d] text-[#234968] dark:text-[#5d95b3]">
-                <FileText className="w-4 h-4" />
+                <FileText className="w-4 h-4" strokeWidth={1.5} />
               </div>
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
                 {regulatoryFramework.title}
@@ -72,7 +75,7 @@ export const ToolEducationalSection: React.FC<EducationalSectionProps> = ({
             <ul className="space-y-2.5">
               {regulatoryFramework.points.map((point, index) => (
                 <li key={index} className="flex items-start gap-2 text-xs text-slate-700 dark:text-zinc-300 leading-relaxed">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" strokeWidth={1.5} />
                   <span>{point}</span>
                 </li>
               ))}
@@ -85,7 +88,7 @@ export const ToolEducationalSection: React.FC<EducationalSectionProps> = ({
           <div>
             <div className="flex items-center gap-2 mb-3">
               <div className="p-2 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400">
-                <CheckCircle2 className="w-4 h-4" />
+                <CheckCircle2 className="w-4 h-4" strokeWidth={1.5} />
               </div>
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
                 {workedExample.title}
@@ -109,11 +112,36 @@ export const ToolEducationalSection: React.FC<EducationalSectionProps> = ({
         </div>
       </div>
 
-      {/* FAQ Accordion Section */}
+      {/* Related Deep-Dive Guide Callout */}
+      {relatedGuide && (
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1 max-w-2xl">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold uppercase tracking-wider text-[#234968] dark:text-[#5d95b3]">
+              <BookOpen className="w-3.5 h-3.5" strokeWidth={1.5} />
+              <span>Profundiza con nuestra guía completa</span>
+            </div>
+            <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+              {relatedGuide.title}
+            </h3>
+            <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
+              {relatedGuide.summary}
+            </p>
+          </div>
+          <Link
+            to={relatedGuide.slug}
+            className="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-[#234968] hover:bg-[#1c384a] text-white text-xs font-semibold rounded-md transition-colors"
+          >
+            <span>Leer guía</span>
+            <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+          </Link>
+        </div>
+      )}
+
+      {/* FAQ Accordion Section (Semantic details/summary so 100% of answers stay in DOM) */}
       <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg p-6 shadow-xs">
         <div className="flex items-center gap-2 mb-6">
           <div className="p-2 rounded-md bg-slate-100 dark:bg-zinc-800 text-[#234968] dark:text-[#5d95b3]">
-            <HelpCircle className="w-4 h-4" />
+            <HelpCircle className="w-4 h-4" strokeWidth={1.5} />
           </div>
           <div>
             <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
@@ -126,30 +154,20 @@ export const ToolEducationalSection: React.FC<EducationalSectionProps> = ({
         </div>
 
         <div className="divide-y divide-slate-100 dark:divide-zinc-800">
-          {faqs.map((faq, idx) => {
-            const isOpen = openFaqIndex === idx;
-            return (
-              <div key={idx} className="py-3.5">
-                <button
-                  type="button"
-                  onClick={() => toggleFaq(idx)}
-                  className="w-full flex items-center justify-between text-left gap-4 font-semibold text-xs sm:text-sm text-slate-800 dark:text-zinc-200 hover:text-[#234968] dark:hover:text-[#5d95b3] transition-colors cursor-pointer"
-                >
-                  <span>{faq.question}</span>
-                  <ChevronDown
-                    className={`w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 ${
-                      isOpen ? 'transform rotate-180 text-[#234968] dark:text-[#5d95b3]' : ''
-                    }`}
-                  />
-                </button>
-                {isOpen && (
-                  <div className="mt-2.5 text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed pl-1 pr-4">
-                    {faq.answer}
-                  </div>
-                )}
+          {faqs.map((faq, idx) => (
+            <details key={idx} open={idx === 0} className="group py-3.5">
+              <summary className="list-none w-full flex items-center justify-between text-left gap-4 font-semibold text-xs sm:text-sm text-slate-800 dark:text-zinc-200 hover:text-[#234968] dark:hover:text-[#5d95b3] transition-colors cursor-pointer [&::-webkit-details-marker]:hidden">
+                <span>{faq.question}</span>
+                <ChevronDown
+                  strokeWidth={1.5}
+                  className="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 group-open:rotate-180 group-open:text-[#234968] dark:group-open:text-[#5d95b3]"
+                />
+              </summary>
+              <div className="mt-2.5 text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed pl-1 pr-4">
+                {faq.answer}
               </div>
-            );
-          })}
+            </details>
+          ))}
         </div>
       </div>
     </section>

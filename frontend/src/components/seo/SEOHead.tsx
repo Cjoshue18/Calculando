@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 export interface FAQItem {
@@ -10,8 +10,10 @@ export interface SEOHeadProps {
   title: string;
   description: string;
   canonicalPath?: string;
-  schemaType?: 'MathSolver' | 'SoftwareApplication' | 'WebPage';
+  schemaType?: 'MathSolver' | 'SoftwareApplication' | 'WebPage' | 'Article';
   faqs?: FAQItem[];
+  datePublished?: string;
+  dateModified?: string;
 }
 
 export const SEOHead: React.FC<SEOHeadProps> = ({
@@ -20,6 +22,8 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
   canonicalPath,
   schemaType = 'MathSolver',
   faqs = [],
+  datePublished,
+  dateModified,
 }) => {
   const location = useLocation();
 
@@ -65,6 +69,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
     updateOrCreateMeta('og:title', fullTitle);
     updateOrCreateMeta('og:description', description);
     updateOrCreateMeta('og:url', fullCanonicalUrl);
+    updateOrCreateMeta('og:type', schemaType === 'Article' ? 'article' : 'website');
 
     // 5. Twitter Meta Tags
     const updateOrCreateTwitterMeta = (name: string, content: string) => {
@@ -81,32 +86,64 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
     updateOrCreateTwitterMeta('twitter:description', description);
     updateOrCreateTwitterMeta('twitter:url', fullCanonicalUrl);
 
-    // 6. JSON-LD Dynamic Schema Injection
+    // 6. JSON-LD Dynamic Schema Injection (replace any existing block to prevent duplicates)
     const schemaScriptId = 'dynamic-seo-schema';
-    let scriptTag = document.getElementById(schemaScriptId) as HTMLScriptElement | null;
+    const existingScripts = Array.from(
+      document.querySelectorAll<HTMLScriptElement>('script[type="application/ld+json"]')
+    );
+    let scriptTag = existingScripts.shift() || null;
+    for (const extra of existingScripts) {
+      extra.remove();
+    }
     if (!scriptTag) {
       scriptTag = document.createElement('script');
-      scriptTag.id = schemaScriptId;
       scriptTag.type = 'application/ld+json';
       document.head.appendChild(scriptTag);
     }
+    scriptTag.id = schemaScriptId;
 
-    const schemas: unknown[] = [
-      {
-        '@context': 'https://schema.org',
-        '@type': schemaType,
-        name: title,
-        url: fullCanonicalUrl,
-        description: description,
-        inLanguage: 'es-PE',
-        applicationCategory: 'EducationalApplication, UtilitiesApplication',
-        offers: {
-          '@type': 'Offer',
-          price: '0',
-          priceCurrency: 'USD',
-        },
-      },
-    ];
+    const primarySchema: Record<string, unknown> =
+      schemaType === 'Article'
+        ? {
+            '@context': 'https://schema.org',
+            '@type': 'Article',
+            headline: title,
+            description,
+            url: fullCanonicalUrl,
+            inLanguage: 'es-PE',
+            datePublished: datePublished || '2026-12-22',
+            dateModified: dateModified || datePublished || '2026-12-22',
+            author: {
+              '@type': 'Organization',
+              name: 'Calculando',
+              url: domain,
+            },
+            publisher: {
+              '@type': 'Organization',
+              name: 'Calculando',
+              url: domain,
+            },
+            mainEntityOfPage: {
+              '@type': 'WebPage',
+              '@id': fullCanonicalUrl,
+            },
+          }
+        : {
+            '@context': 'https://schema.org',
+            '@type': schemaType,
+            name: title,
+            url: fullCanonicalUrl,
+            description,
+            inLanguage: 'es-PE',
+            applicationCategory: 'EducationalApplication, UtilitiesApplication',
+            offers: {
+              '@type': 'Offer',
+              price: '0',
+              priceCurrency: 'USD',
+            },
+          };
+
+    const schemas: unknown[] = [primarySchema];
 
     if (faqs.length > 0) {
       schemas.push({
@@ -124,11 +161,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
     }
 
     scriptTag.textContent = JSON.stringify(schemas);
-
-    return () => {
-      // Clean up dynamic schema if needed
-    };
-  }, [title, description, canonicalPath, location.pathname, schemaType, faqs]);
+  }, [title, description, canonicalPath, location.pathname, schemaType, faqs, datePublished, dateModified]);
 
   return null;
 };

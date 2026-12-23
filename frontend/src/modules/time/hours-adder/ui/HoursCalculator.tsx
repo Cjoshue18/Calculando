@@ -1200,7 +1200,7 @@ export const HoursCalculator: React.FC = () => {
               <span>{language === 'en' ? 'Found this useful?' : '¿Te fue de utilidad?'}</span>
             </div>
             <p className="text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">
-              {language === 'en' ? 'Calculando is a fast, 100% private math utility suite. Your support helps keep it free and independent.' : 'Calculando es una suite de cálculo rápido y privado. Tu apoyo voluntario contribuye al mantenimiento del servicio sin anuncios invasivos.'}
+              {language === 'en' ? 'Calculando is a fast, 100% private math utility suite. Your support helps keep it free and independent.' : 'Calculando es una suite de cálculo rápido y privado. Tu apoyo voluntario contribuye al mantenimiento del servicio rápido y gratuito.'}
             </p>
           </div>
           <div className="mt-4">

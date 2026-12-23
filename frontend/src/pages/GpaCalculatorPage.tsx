@@ -101,6 +101,11 @@ export const GpaCalculatorPage: React.FC = () => {
             : 'El Promedio Ponderado Semestral (PPS) resultante es exactamente 15.73.',
         }}
         faqs={faqs}
+        relatedGuide={{
+          slug: '/guias/promedio-ponderado-tercio-quinto-superior-peru',
+          title: 'Promedio ponderado, PPS, PPA y cómo funciona el tercio superior',
+          summary: 'Entiende el peso real de cada crédito académico, el impacto de desaprobar y el cálculo del orden de mérito.',
+        }}
       />
     </ToolLayout>
   );

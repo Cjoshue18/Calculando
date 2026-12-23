@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const distDir = path.resolve(__dirname, '../dist');
+const guidesDir = path.resolve(__dirname, '../src/data/guides');
 
 const baseHtmlPath = path.join(distDir, 'index.html');
 if (!fs.existsSync(baseHtmlPath)) {
@@ -14,35 +15,136 @@ if (!fs.existsSync(baseHtmlPath)) {
 
 const baseHtml = fs.readFileSync(baseHtmlPath, 'utf-8');
 
+const escapeHtml = (str) =>
+  String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+const readJson = (filename) =>
+  JSON.parse(fs.readFileSync(path.join(guidesDir, filename), 'utf-8'));
+
+const financeGuides = readJson('finance.json');
+const academicGuides = readJson('academic.json');
+const timeGuides = readJson('time.json');
+const allGuides = [...financeGuides, ...academicGuides, ...timeGuides];
+
+const guideCategoryLabel = {
+  academic: 'Académico',
+  finance: 'Finanzas & Laboral',
+  time: 'Tiempo & Jornada',
+};
+
+function renderGuideHtml(guide) {
+  const sectionsHtml = guide.sections
+    .map((sec) => {
+      const paragraphs = (sec.paragraphs || [])
+        .map((p) => `<p>${escapeHtml(p)}</p>`)
+        .join('\n');
+      const bullets = sec.bullets && sec.bullets.length
+        ? `<ul>${sec.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>`
+        : '';
+      const table = sec.table
+        ? `<table>${sec.table.caption ? `<caption>${escapeHtml(sec.table.caption)}</caption>` : ''}<thead><tr>${sec.table.headers
+            .map((h) => `<th>${escapeHtml(h)}</th>`)
+            .join('')}</tr></thead><tbody>${sec.table.rows
+            .map((row) => `<tr>${row.map((c) => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`)
+            .join('')}</tbody></table>`
+        : '';
+      const callout = sec.callout
+        ? `<div><strong>${escapeHtml(sec.callout.title)}:</strong> ${escapeHtml(sec.callout.text)}</div>`
+        : '';
+      return `<section id="${escapeHtml(sec.id)}"><h2>${escapeHtml(sec.heading)}</h2>${paragraphs}${bullets}${table}${callout}</section>`;
+    })
+    .join('\n');
+
+  const faqsHtml = guide.faqs && guide.faqs.length
+    ? `<section><h2>Preguntas frecuentes</h2>${guide.faqs
+        .map((f) => `<details open><summary>${escapeHtml(f.question)}</summary><p>${escapeHtml(f.answer)}</p></details>`)
+        .join('')}</section>`
+    : '';
+
+  return `<article>
+    <header>
+      <p>${escapeHtml(guideCategoryLabel[guide.category] || 'Guía')} - ${guide.readingTimeMinutes} min - Actualizado: ${escapeHtml(guide.updatedAt)}</p>
+      <h1>${escapeHtml(guide.title)}</h1>
+      <p>${escapeHtml(guide.summary)}</p>
+      <p><a href="${escapeHtml(guide.relatedToolSlug)}">Abrir ${escapeHtml(guide.relatedToolName)}</a></p>
+    </header>
+    ${sectionsHtml}
+    ${faqsHtml}
+    <p><a href="/guias">Ver todas las guías prácticas de Calculando</a></p>
+  </article>`;
+}
+
+const guidesIndexListHtml = allGuides
+  .map(
+    (g) =>
+      `<li><a href="/guias/${escapeHtml(g.slug)}"><strong>${escapeHtml(g.title)}</strong></a> - ${escapeHtml(g.summary)} (<a href="${escapeHtml(g.relatedToolSlug)}">${escapeHtml(g.relatedToolName)}</a>)</li>`
+  )
+  .join('\n');
+
 const routes = [
   {
     path: '/',
     title: 'Calculando - Cálculos rápidos. Sin rodeos.',
-    description: 'Suite web de herramientas de cálculo académico, financiero y de tiempo. 100% precisa, rápida y sin rodeos.',
+    description: 'Suite web de herramientas de cálculo académico, financiero y laboral para Perú (2026). Procesamiento local en tu navegador, fórmulas verificables y guías prácticas.',
     schemaType: 'SoftwareApplication',
-    heading: 'Calculando - Cálculos matemáticos rápidos y sin rodeos técnicos',
     contentHtml: `
       <header class="mb-8">
         <h1 class="text-3xl font-bold mb-2">Calculando - Cálculos rápidos. Sin rodeos.</h1>
-        <p class="text-lg text-slate-600">Suite web de herramientas de ingeniería, finanzas y cálculo académico con procesamiento 100% en tu navegador y privacidad absoluta.</p>
+        <p class="text-lg text-slate-600">Suite web de herramientas de ingeniería, finanzas y cálculo académico con procesamiento local en tu navegador.</p>
       </header>
       <main class="space-y-6">
         <section>
           <h2 class="text-2xl font-semibold mb-4">Catálogo de Herramientas Matemáticas y Financieras</h2>
           <ul class="space-y-3 list-disc pl-5">
-            <li><a href="/calculadora-nota-final" class="font-bold hover:underline">Calculadora de Nota Final</a> - Determina con precisión cuánto necesitas sacar en el examen final para aprobar según la escala vigesimal (0-20).</li>
-            <li><a href="/promedio-ponderado-acumulado" class="font-bold hover:underline">Promedio Ponderado por Créditos</a> - Cálculo riguroso de PPS y PPA universitario conforme a la Ley Universitaria N° 30220.</li>
-            <li><a href="/sumador-horas-minutos" class="font-bold hover:underline">Sumador y Restador de Horas</a> - Aritmética sexagesimal exacta y conversión automática a horas decimales para planillas laborales.</li>
-            <li><a href="/calculadora-igv-detracciones" class="font-bold hover:underline">Calculadora de IGV y Detracciones</a> - Desglose formal de Base Imponible, 18% IGV y retenciones del Sistema SPOT del Banco de la Nación (SUNAT).</li>
-            <li><a href="/calculadora-tea-tcea" class="font-bold hover:underline">Calculadora TEA / TCEA</a> - Simulación de cuotas bancarias en sistema francés, conversión TEA a TEM y cronograma de pagos.</li>
-            <li><a href="/calculadora-renta-quinta-categoria" class="font-bold hover:underline">Calculadora de Renta de 5ta Categoría</a> - Retención mensual proyectada en boleta de planilla con deducción inafecta de 7 UIT (Art. 46 LIR) y tramos progresivos SUNAT.</li>
-            <li><a href="/conversor-notas-gpa-vigesimal" class="font-bold hover:underline">Conversor Vigesimal a GPA y ECTS</a> - Equivalencia oficial de notas de 0 a 20 a GPA 4.0 de EE.UU. (WES) y escala europea ECTS para becas y posgrados.</li>
-            <li><a href="/calculadora-cts" class="font-bold hover:underline">Calculadora de CTS</a> - Depósito semestral de mayo y noviembre, remuneración computable y libre retiro conforme al D.S. 001-97-TR.</li>
+            <li><a href="/calculadora-nota-final"><strong>Calculadora de Nota Final</strong></a> - Determina cuánto necesitas sacar en el examen final para aprobar según la escala vigesimal (0-20).</li>
+            <li><a href="/promedio-ponderado-acumulado"><strong>Promedio Ponderado por Créditos</strong></a> - Cálculo de PPS y PPA universitario conforme a la Ley Universitaria N.° 30220.</li>
+            <li><a href="/sumador-horas-minutos"><strong>Sumador y Restador de Horas</strong></a> - Aritmética sexagesimal exacta y conversión automática a horas decimales para planillas laborales.</li>
+            <li><a href="/calculadora-igv-detracciones"><strong>Calculadora de IGV y Detracciones</strong></a> - Desglose formal de Base Imponible, 18% IGV y retenciones SPOT del Banco de la Nación (SUNAT).</li>
+            <li><a href="/calculadora-tea-tcea"><strong>Calculadora TEA / TCEA</strong></a> - Simulación de cuotas bancarias en sistema francés, conversión TEA a TEM y cronograma de pagos.</li>
+            <li><a href="/calculadora-renta-quinta-categoria"><strong>Calculadora de Renta de 5ta Categoría</strong></a> - Retención mensual proyectada con UIT 2026 de S/ 5,500, deducción inafecta de 7 UIT (S/ 38,500) y tramos SUNAT.</li>
+            <li><a href="/conversor-notas-gpa-vigesimal"><strong>Conversor Vigesimal a GPA y ECTS</strong></a> - Equivalencia de notas de 0 a 20 a GPA 4.0 de EE.UU. (WES) y escala europea ECTS para becas y posgrados.</li>
+            <li><a href="/calculadora-cts"><strong>Calculadora de CTS</strong></a> - Depósito semestral de mayo y noviembre con RMV de S/ 1,230 y Asignación Familiar de S/ 123.00 (D.S. 001-97-TR).</li>
           </ul>
         </section>
-        <section class="mt-8 border-t pt-6 text-sm text-slate-600">
-          <h3 class="text-lg font-semibold mb-2">Compromiso de Privacidad y Rendimiento</h3>
-          <p>Todas las operaciones aritméticas se ejecutan localmente en la memoria RAM de tu dispositivo. Ningún dato viaja a servidores externos ni se almacena en bases de datos comerciales.</p>
+        <section>
+          <h2 class="text-2xl font-semibold mb-4"><a href="/guias">Centro de Guías Prácticas (Perú 2026)</a></h2>
+          <ul class="space-y-3 list-disc pl-5">
+            ${guidesIndexListHtml}
+          </ul>
+        </section>
+      </main>
+    `,
+    faqs: [
+      {
+        q: '¿Las calculadoras de Calculando están actualizadas a la normativa peruana 2026?',
+        a: 'Sí. Incorporan la UIT 2026 de S/ 5,500 (D.S. N.° 301-2025-EF) y la Remuneración Mínima Vital de S/ 1,230 vigente desde octubre de 2026 (D.S. N.° 015-2026-TR).',
+      },
+      {
+        q: '¿Qué sucede con los datos que ingreso en cada calculadora?',
+        a: 'Todos los cálculos se ejecutan localmente en la memoria de tu navegador. Ninguna nota, sueldo ni factura se envía a bases de datos externas.',
+      },
+    ],
+  },
+  {
+    path: '/guias',
+    title: 'Guías Prácticas de Finanzas, Impuestos y Universidad (Perú) - Calculando',
+    description: 'Guías paso a paso con normativa peruana vigente 2026 (UIT S/ 5,500, RMV S/ 1,230), ejemplos reales y tablas comparativas para acompañar cada calculadora.',
+    schemaType: 'WebPage',
+    contentHtml: `
+      <main class="space-y-6">
+        <header>
+          <h1 class="text-3xl font-bold mb-2">Guías Prácticas de Finanzas, Impuestos y Universidad en el Perú</h1>
+          <p>Explicaciones detalladas respaldadas por normativa vigente 2026 (UIT S/ 5,500, RMV S/ 1,230, Ley Universitaria N.° 30220), tablas comparativas y casos resueltos.</p>
+        </header>
+        <section>
+          <h2>Todas las guías disponibles</h2>
+          <ul>
+            ${guidesIndexListHtml}
+          </ul>
         </section>
       </main>
     `,
@@ -52,42 +154,28 @@ const routes = [
     title: 'Calculadora de Nota Final Universitaria (Escala 0-20) - Calculando',
     description: 'Calcula con precisión matemática cuánto necesitas sacar en tu examen final para aprobar tu curso en escala vigesimal (0-20). Desglose paso a paso y redondeo institucional.',
     schemaType: 'MathSolver',
-    heading: 'Calculadora de Nota Final Universitaria',
     contentHtml: `
       <article class="space-y-6">
         <header>
-          <h1 class="text-3xl font-bold mb-2">Calculadora de Nota Final Universitaria (Escala 0-20)</h1>
-          <p class="text-slate-600">Calcula con exactitud matemática el puntaje que requieres en tu examen final para aprobar la asignatura según el sílabo y la escala vigesimal peruana.</p>
+          <h1>Calculadora de Nota Final Universitaria (Escala 0-20)</h1>
+          <p>Calcula con exactitud matemática el puntaje que requieres en tu examen final para aprobar la asignatura según el sílabo y la escala vigesimal peruana.</p>
         </header>
-        <section class="space-y-3">
-          <h2 class="text-xl font-semibold">Marco Normativo y Sistema Vigesimal en el Perú</h2>
-          <p>En el sistema universitario peruano (conforme a la Ley Universitaria N° 30220), la calificación de asignaturas se rige por la escala vigesimal (0 a 20), donde la nota mínima aprobatoria regular es 11 (u 10.5 en facultades con regla de redondeo favorable al estudiante).</p>
-          <p>La suma ponderada de todas las evaluaciones (prácticas calificadas, laboratorios, talleres, examen parcial y examen final) debe equivaler estrictamente al 100% de la carga académica.</p>
-        </section>
-        <section class="space-y-3">
-          <h2 class="text-xl font-semibold">Fórmula de Despeje Aritmético</h2>
-          <p>Nota Requerida = (Nota Mínima Aprobatoria - Puntos Acumulados) / Peso Porcentual del Examen Final.</p>
-          <p>Caso de estudio resuelto: Si tienes 6.9 puntos acumulados sobre 10 y el examen final vale 40% (0.40), necesitas (11.0 - 6.9) / 0.40 = 10.25 para aprobar.</p>
-        </section>
-        <section class="space-y-3">
-          <h2 class="text-xl font-semibold">Preguntas Frecuentes sobre Notas Universitarias</h2>
-          <div class="space-y-2">
-            <h3 class="font-bold">¿Cómo se calcula cuánto necesito en el examen final?</h3>
-            <p>Se multiplica cada nota obtenida por su peso porcentual y se restan del puntaje aprobatorio requerido. El residuo se divide entre el porcentaje del examen final.</p>
-            <h3 class="font-bold">¿La nota 10.5 redondea a 11 en las universidades peruanas?</h3>
-            <p>En la gran mayoría de universidades e institutos del Perú regulados por Sunedu, la fracción de 0.5 o superior favorece al alumno únicamente en el promedio final consolidado en actas.</p>
-          </div>
+        <section>
+          <h2>Marco Normativo y Sistema Vigesimal en el Perú</h2>
+          <p>En el sistema universitario peruano (Ley Universitaria N.° 30220), la calificación se rige por la escala vigesimal (0 a 20), donde la nota mínima aprobatoria regular es 11 (u 10.5 en facultades con regla de redondeo favorable al estudiante).</p>
+          <p>Fórmula: Nota Requerida = (Nota Mínima Aprobatoria - Puntos Acumulados) / Peso del Examen Final.</p>
+          <p><a href="/guias/como-calcular-nota-final-redondeo-universidades-peru">Leer guía completa: Cómo calcular tu nota final y redondeo en universidades del Perú</a></p>
         </section>
       </article>
     `,
     faqs: [
       {
         q: '¿Cómo se calcula cuánto necesito en el examen final?',
-        a: 'Se multiplica cada nota obtenida por su peso porcentual correspondiente y se suman los resultados para obtener los puntos acumulados. Luego, esta suma se resta de la nota mínima aprobatoria. Finalmente, el puntaje restante se divide entre el porcentaje asignado al examen final.',
+        a: 'Se multiplica cada nota obtenida por su peso porcentual y se suman los resultados. Luego se resta de la nota mínima aprobatoria y se divide entre el peso del examen final.',
       },
       {
         q: '¿La nota 10.5 redondea a 11 en las universidades peruanas?',
-        a: 'En la gran mayoría de universidades e institutos del Perú regulados por Sunedu, la fracción de 0.5 o superior favorece al alumno únicamente en el promedio final consolidado en actas.',
+        a: 'En la gran mayoría de universidades del Perú, la fracción de 0.5 o superior favorece al alumno únicamente en el promedio final consolidado en actas.',
       },
     ],
   },
@@ -96,21 +184,16 @@ const routes = [
     title: 'Calculadora de Promedio Ponderado por Créditos (PPA y PPS) - Calculando',
     description: 'Calcula con rigor tu Promedio Ponderado Semestral (PPS) y Acumulado (PPA) según créditos universitarios. Tabla interactiva, desglose formal y orden de mérito.',
     schemaType: 'MathSolver',
-    heading: 'Calculadora de Promedio Ponderado por Créditos',
     contentHtml: `
       <article class="space-y-6">
         <header>
-          <h1 class="text-3xl font-bold mb-2">Calculadora de Promedio Ponderado por Créditos (PPA y PPS)</h1>
-          <p class="text-slate-600">Calcula tu promedio semestral y acumulado ponderando cada calificación por el valor de créditos de la asignatura conforme a la Ley Universitaria N° 30220.</p>
+          <h1>Calculadora de Promedio Ponderado por Créditos (PPA y PPS)</h1>
+          <p>Calcula tu promedio semestral y acumulado ponderando cada calificación por el valor de créditos de la asignatura conforme a la Ley Universitaria N.° 30220.</p>
         </header>
-        <section class="space-y-3">
-          <h2 class="text-xl font-semibold">Créditos Universitarios y Orden de Mérito</h2>
-          <p>El promedio ponderado multiplica la nota final de cada materia por su número de créditos, dividiendo la suma total de puntos entre el total de créditos matriculados.</p>
-          <p>Fórmula: Promedio Ponderado = Suma(Nota_i × Créditos_i) / Suma(Créditos_i).</p>
-        </section>
-        <section class="space-y-3">
-          <h2 class="text-xl font-semibold">Diferencia entre Promedio Simple y Ponderado</h2>
-          <p>El promedio simple trata todos los cursos como iguales. El promedio ponderado reconoce el peso crediticio: un curso troncal de 5 créditos influye 2.5 veces más que una asignatura de 2 créditos en el orden de mérito.</p>
+        <section>
+          <h2>Créditos Universitarios y Orden de Mérito</h2>
+          <p>Fórmula: Promedio Ponderado = Suma(Nota_i x Créditos_i) / Suma(Créditos_i).</p>
+          <p><a href="/guias/promedio-ponderado-tercio-quinto-superior-peru">Leer guía completa: Promedio ponderado, PPS, PPA y tercio superior</a></p>
         </section>
       </article>
     `,
@@ -126,17 +209,16 @@ const routes = [
     title: 'Sumador y Restador de Horas y Minutos (Cálculo Sexagesimal) - Calculando',
     description: 'Suma y resta horas, minutos y segundos sexagesimales. Convierte a horas decimales para planillas laborales, horas extras y cálculo de hora de fin de turno.',
     schemaType: 'MathSolver',
-    heading: 'Sumador y Restador de Horas y Minutos',
     contentHtml: `
       <article class="space-y-6">
         <header>
-          <h1 class="text-3xl font-bold mb-2">Sumador y Restador de Horas y Minutos</h1>
-          <p class="text-slate-600">Aritmética de tiempo sexagesimal (base 60) con conversión automática a horas decimales para liquidaciones laborales y cálculo de jornada de trabajo.</p>
+          <h1>Sumador y Restador de Horas y Minutos</h1>
+          <p>Aritmética de tiempo sexagesimal (base 60) con conversión automática a horas decimales para liquidaciones laborales y cálculo de jornada de trabajo.</p>
         </header>
-        <section class="space-y-3">
-          <h2 class="text-xl font-semibold">Aritmética Sexagesimal y Planillas Laborales</h2>
-          <p>30 minutos equivalen exactamente a 0.50 horas decimales. Sumar minutos como decimales directos (por ejemplo, 7.30h en lugar de 7.50h) distorsiona el cómputo de haberes en planillas.</p>
-          <p>La herramienta normaliza automáticamente minutos superiores a 60 sumando horas enteras y ajusta turnos nocturnos que cruzan la medianoche.</p>
+        <section>
+          <h2>Aritmética Sexagesimal y Planillas Laborales</h2>
+          <p>30 minutos equivalen exactamente a 0.50 horas decimales. Sumar minutos como decimales directos distorsiona el cómputo de haberes en planillas.</p>
+          <p><a href="/guias/calculo-horas-extras-jornada-laboral-peru">Leer guía completa: Sumar horas, decimales y horas extras en Perú</a></p>
         </section>
       </article>
     `,
@@ -146,32 +228,27 @@ const routes = [
     title: 'Calculadora de IGV 18% y Detracciones SUNAT (Perú) - Calculando',
     description: 'Calcula Base Imponible, 18% IGV y monto de detracción SPOT del Banco de la Nación para facturas en Perú. Desglose formal y tasas SUNAT vigentes.',
     schemaType: 'MathSolver',
-    heading: 'Calculadora de IGV y Detracciones SUNAT',
     contentHtml: `
       <article class="space-y-6">
         <header>
-          <h1 class="text-3xl font-bold mb-2">Calculadora de IGV 18% y Detracciones SUNAT (Perú)</h1>
-          <p class="text-slate-600">Desglose instantáneo de Base Imponible, 18% IGV y retención del Sistema de Pago de Obligaciones Tributarias (SPOT) del Banco de la Nación.</p>
+          <h1>Calculadora de IGV 18% y Detracciones SUNAT (Perú)</h1>
+          <p>Desglose instantáneo de Base Imponible, 18% IGV y retención del Sistema de Pago de Obligaciones Tributarias (SPOT) del Banco de la Nación.</p>
         </header>
-        <section class="space-y-3">
-          <h2 class="text-xl font-semibold">Normativa Tributaria: IGV y Régimen SPOT</h2>
-          <p>Para desglosar el IGV del monto total facturado se divide entre 1.18: Base Imponible = Total / 1.18. El IGV es la diferencia. Restar el 18% directamente sobre el total produce un error aritmético y contable.</p>
-          <p>La detracción aplica a servicios y contratos que superen el umbral legal de S/ 700 soles. La tasa general para servicios empresariales es del 12% (Anexo 3 R.S. 183-2004/SUNAT).</p>
-        </section>
-        <section class="space-y-3">
-          <h2 class="text-xl font-semibold">Caso Práctico Resuelto de Facturación</h2>
-          <p>Factura de servicio por S/ 1,500.00 con detracción del 12%: Base imponible = S/ 1,271.19. IGV (18%) = S/ 228.81. Detracción SPOT (12% del total) = S/ 180.00 abonados al Banco de la Nación. Neto a pagar al proveedor = S/ 1,320.00.</p>
+        <section>
+          <h2>Normativa Tributaria: IGV y Régimen SPOT</h2>
+          <p>Para desglosar el IGV del monto total facturado se divide entre 1.18: Base Imponible = Total / 1.18. La detracción aplica a servicios que superen S/ 700 soles.</p>
+          <p><a href="/guias/igv-18-detracciones-spot-sunat-peru">Leer guía completa: IGV 18% y detracciones SPOT de SUNAT</a></p>
         </section>
       </article>
     `,
     faqs: [
       {
         q: '¿Cómo se desglosa el IGV del monto total facturado?',
-        a: 'Para extraer la Base Imponible se divide el monto total entre 1.18: Base = Total / 1.18. Luego, el IGV es la diferencia: IGV = Total - Base.',
+        a: 'Se divide el monto total entre 1.18: Base = Total / 1.18. Luego, IGV = Total - Base.',
       },
       {
         q: '¿A partir de qué monto aplica la detracción en el Perú?',
-        a: 'De acuerdo con el SPOT (D.L. 940 de SUNAT), la gran mayoría de servicios comerciales están sujetos a detracción cuando el importe total del comprobante de pago supera los S/ 700.00.',
+        a: 'De acuerdo con el SPOT (D.L. 940 de SUNAT), la mayoría de servicios comerciales aplican detracción cuando el total supera los S/ 700.00.',
       },
     ],
   },
@@ -180,61 +257,53 @@ const routes = [
     title: 'Calculadora TEA y Simulador de Préstamos TCEA (Perú) - Calculando',
     description: 'Simula cuotas mensuales de préstamos personales y bancarios en Perú (sistema francés). Convierte TEA a TEM, desglosa intereses, seguro de desgravamen y TCEA real.',
     schemaType: 'MathSolver',
-    heading: 'Calculadora TEA / TCEA y Simulador de Préstamos',
     contentHtml: `
       <article class="space-y-6">
         <header>
-          <h1 class="text-3xl font-bold mb-2">Calculadora TEA y Simulador de Préstamos TCEA (Perú)</h1>
-          <p class="text-slate-600">Simulación de cuotas bancarias bajo el sistema de amortización francés, conversión exacta de TEA a TEM y proyección de seguro de desgravamen.</p>
+          <h1>Calculadora TEA y Simulador de Préstamos TCEA (Perú)</h1>
+          <p>Simulación de cuotas bancarias bajo el sistema de amortización francés, conversión exacta de TEA a TEM y proyección de seguro de desgravamen.</p>
         </header>
-        <section class="space-y-3">
-          <h2 class="text-xl font-semibold">Marco SBS: Tasa Efectiva Anual (TEA) vs Costo Efectivo (TCEA)</h2>
-          <p>La Tasa Efectiva Mensual se calcula mediante la fórmula exponencial TEM = (1 + TEA)^(1/12) - 1. La TCEA representa el costo efectivo integral incluyendo intereses compensatorios, comisiones y pólizas de desgravamen.</p>
-        </section>
-        <section class="space-y-3">
-          <h2 class="text-xl font-semibold">Sistema de Amortización Francés</h2>
-          <p>Bajo este método bancario estándar, la cuota periódica total permanece constante. Al inicio del cronograma se amortiza una mayor proporción de intereses y menor capital, invirtiéndose gradualmente hacia el final del plazo.</p>
+        <section>
+          <h2>Marco SBS: TEA vs TCEA</h2>
+          <p>La Tasa Efectiva Mensual se calcula mediante TEM = (1 + TEA)^(1/12) - 1. La TCEA representa el costo efectivo integral incluyendo seguros y comisiones.</p>
+          <p><a href="/guias/tea-vs-tcea-prestamos-bancos-peru-sbs">Leer guía completa: TEA vs TCEA en préstamos bancarios del Perú</a></p>
         </section>
       </article>
     `,
     faqs: [
       {
         q: '¿Cuál es la diferencia entre TEA y TCEA?',
-        a: 'La TEA es la tasa que cobra el banco solo por los intereses del dinero prestado. La TCEA incluye la TEA más el seguro de desgravamen, comisiones y gastos operativos.',
+        a: 'La TEA solo refleja el interés del préstamo. La TCEA incluye la TEA más seguro de desgravamen, comisiones y gastos operativos.',
       },
     ],
   },
   {
     path: '/calculadora-renta-quinta-categoria',
     title: 'Calculadora de Renta de 5ta Categoría 2026 (Planilla SUNAT) - Calculando',
-    description: 'Calcula la retención mensual del Impuesto a la Renta de 5ta categoría en boleta de pago (Perú). Deducción de 7 UIT, tramos progresivos del 8% al 30% y gratificaciones de ley.',
+    description: 'Calcula la retención mensual del Impuesto a la Renta de 5ta categoría en boleta de pago (Perú). UIT 2026 de S/ 5,500, deducción de 7 UIT (S/ 38,500) y tramos del 8% al 30%.',
     schemaType: 'MathSolver',
-    heading: 'Calculadora de Impuesto a la Renta de 5ta Categoría',
     contentHtml: `
       <article class="space-y-6">
         <header>
-          <h1 class="text-3xl font-bold mb-2">Calculadora de Impuesto a la Renta de 5ta Categoría (Perú)</h1>
-          <p class="text-slate-600">Cálculo oficial de retención en boleta para trabajadores en planilla con deducción inafecta de 7 UIT y escala progresiva de SUNAT conforme al D.S. 179-2004-EF.</p>
+          <h1>Calculadora de Impuesto a la Renta de 5ta Categoría 2026 (Perú)</h1>
+          <p>Cálculo oficial de retención en boleta para trabajadores en planilla con la UIT 2026 de S/ 5,500 (D.S. N.° 301-2025-EF), deducción inafecta de 7 UIT (S/ 38,500) y escala progresiva SUNAT.</p>
         </header>
-        <section class="space-y-3">
-          <h2 class="text-xl font-semibold">Deducción de 7 UIT y Tramos Progresivos Acumulativos</h2>
-          <p>Los primeros 7 UIT de ingresos brutos anuales están completamente libres de impuestos (Art. 46 LIR). Para una UIT de S/ 5,150, esto equivale a S/ 36,050 anuales inafectos. El exceso tributa por tramos acumulativos del 8%, 14%, 17%, 20% y 30% (Art. 53 LIR).</p>
-          <p>Se computan 12 sueldos mensuales ordinarios más 2 gratificaciones legales (Julio y Diciembre) junto con la bonificación extraordinaria del 9% de EsSalud (Ley 30334).</p>
-        </section>
-        <section class="space-y-3">
-          <h2 class="text-xl font-semibold">Caso Práctico Resuelto: Sueldo de S/ 4,500 en Planilla</h2>
-          <p>Renta bruta anual proyectada = S/ 63,810. Deducción legal (7 UIT) = S/ 36,050. Renta neta imponible = S/ 27,760. Tramo 1 (hasta 5 UIT al 8%) = S/ 2,060.00. Tramo 2 (exceso de S/ 2,010 al 14%) = S/ 281.40. Impuesto anual total = S/ 2,341.40. Retención mensual estimada = S/ 195.12.</p>
+        <section>
+          <h2>Deducción de 7 UIT y Tramos Progresivos 2026</h2>
+          <p>Los primeros 7 UIT anuales (S/ 38,500) están libres de impuestos (Art. 46 LIR). El exceso tributa por tramos acumulativos del 8%, 14%, 17%, 20% y 30% (Art. 53 LIR). En un régimen con 2 gratificaciones + 9% de bonificación extraordinaria, se empieza a retener desde aproximadamente S/ 2,715 mensuales.</p>
+          <p>Caso resuelto (sueldo S/ 5,000): Renta bruta anual = S/ 70,900. Menos 7 UIT (S/ 38,500) = S/ 32,400 imponibles. Impuesto anual = S/ 2,886.00 (retención promedio S/ 240.50/mes).</p>
+          <p><a href="/guias/renta-quinta-categoria-2026-uit-5500-sunat">Leer guía completa: Impuesto a la Renta de 5ta Categoría 2026 (UIT S/ 5,500)</a></p>
         </section>
       </article>
     `,
     faqs: [
       {
-        q: '¿A partir de qué sueldo mensual se retiene impuesto a la renta de 5ta categoría?',
-        a: 'Para el ejercicio tributario con UIT de S/ 5,150, la deducción inafecta obligatoria de 7 UIT equivale a S/ 36,050 al año. En un régimen común, se empieza a retener a partir de un sueldo mensual aproximado de S/ 2,542.',
+        q: '¿A partir de qué sueldo mensual se retiene impuesto a la renta de 5ta categoría en 2026?',
+        a: 'Con la UIT oficial 2026 de S/ 5,500, las 7 UIT equivalen a S/ 38,500 al año. En régimen general se empieza a retener desde aproximadamente S/ 2,715 brutos mensuales.',
       },
       {
         q: '¿Cuáles son los tramos y tasas del impuesto a la renta de 5ta categoría?',
-        a: 'Tramo 1 (hasta 5 UIT): 8%; Tramo 2 (más de 5 hasta 20 UIT): 14%; Tramo 3 (más de 20 hasta 35 UIT): 17%; Tramo 4 (más de 35 hasta 45 UIT): 20%; y Tramo 5 (más de 45 UIT): 30%.',
+        a: 'Tramo 1 (hasta 5 UIT): 8%; Tramo 2 (5 a 20 UIT): 14%; Tramo 3 (20 a 35 UIT): 17%; Tramo 4 (35 a 45 UIT): 20%; Tramo 5 (más de 45 UIT): 30%.',
       },
     ],
   },
@@ -243,90 +312,84 @@ const routes = [
     title: 'Conversor de Notas Vigesimal (0-20) a GPA (4.0) y ECTS Europeo - Calculando',
     description: 'Convierte tu promedio de notas universitario peruano (escala 0 a 20) a GPA 4.0 (EE.UU.), sistema europeo ECTS y escala alemana DAAD según estándares oficiales WES y Fulbright.',
     schemaType: 'MathSolver',
-    heading: 'Conversor de Notas Vigesimal a GPA y ECTS',
     contentHtml: `
       <article class="space-y-6">
         <header>
-          <h1 class="text-3xl font-bold mb-2">Conversor de Notas Vigesimal (0-20) a GPA (4.0) y ECTS Europeo</h1>
-          <p class="text-slate-600">Equivalencia estandarizada de promedios universitarios peruanos a escalas de calificación internacionales WES, Fulbright y Fórmula Bávara para Alemania.</p>
+          <h1>Conversor de Notas Vigesimal (0-20) a GPA (4.0) y ECTS Europeo</h1>
+          <p>Equivalencia estandarizada de promedios universitarios peruanos a escalas internacionales WES, Fulbright y Fórmula Bávara para Alemania.</p>
         </header>
-        <section class="space-y-3">
-          <h2 class="text-xl font-semibold">Metodología de Homologación Internacional</h2>
-          <p>Una simple regla de tres es matemáticamente incorrecta porque en Perú el rango aprobatorio es de 11 a 20 (9 puntos), mientras que en EE.UU. es de 2.0 a 4.0 (2 puntos). Se emplean tablas estándar de convalidación académica WES (World Education Services).</p>
-        </section>
-        <section class="space-y-3">
-          <h2 class="text-xl font-semibold">Fórmula Bávara Modificada (Alemania / DAAD)</h2>
-          <p>Fórmula: N_Alemania = 1 + 3 × [(N_max - N) / (N_max - N_min)]. Permite mapear calificaciones aprobadas de universidades peruanas en la escala alemana de 1.0 (máxima excelencia) a 4.0 (mínimo aprobatorio).</p>
+        <section>
+          <h2>Metodología de Homologación Internacional</h2>
+          <p>Una regla de tres directa es incorrecta porque en Perú el rango aprobatorio es 11-20, mientras que en EE.UU. es 2.0-4.0. Se emplean tablas estándar WES y la Fórmula Bávara Modificada.</p>
+          <p><a href="/guias/convertir-notas-vigesimal-gpa-ects-becas">Leer guía completa: Convertir notas 0-20 a GPA 4.0 y ECTS para becas</a></p>
         </section>
       </article>
     `,
     faqs: [
       {
         q: '¿Por qué convertir una nota con regla de tres directa es un error?',
-        a: 'Una regla de tres directa (Nota / 5) asignaría a un 10/20 un GPA de 2.0 (aprobado en EE.UU.), cuando en Perú 10 es una calificación desaprobatoria (F / 0.00).',
-      },
-      {
-        q: '¿Qué es la Fórmula Bávara Modificada utilizada en Alemania?',
-        a: 'Es la fórmula oficial adoptada por universidades alemanas y el DAAD: N_Alemania = 1 + 3 × [(N_max - N) / (N_max - N_min)], donde 1.0 es la nota máxima de excelencia y 4.0 es la nota mínima para aprobar.',
+        a: 'Dividir entre 5 asignaría a un 10/20 un GPA de 2.0 (aprobado en EE.UU.), cuando en Perú 10 es desaprobado (F / 0.00).',
       },
     ],
   },
   {
     path: '/calculadora-cts',
-    title: 'Calculadora de CTS Mayo y Noviembre (Perú) - Calculando',
-    description: 'Calcula el depósito de CTS de mayo y noviembre en Perú. Desglose de remuneración computable, sexto de gratificación, asignación familiar y libre disponibilidad de fondos (D.S. 001-97-TR).',
+    title: 'Calculadora de CTS Mayo y Noviembre 2026 (Perú) - Calculando',
+    description: 'Calcula el depósito de CTS de mayo y noviembre en Perú con RMV de S/ 1,230 y Asignación Familiar de S/ 123.00 (D.S. 001-97-TR). Remuneración computable y libre retiro.',
     schemaType: 'MathSolver',
-    heading: 'Calculadora de Compensación por Tiempo de Servicios (CTS)',
     contentHtml: `
       <article class="space-y-6">
         <header>
-          <h1 class="text-3xl font-bold mb-2">Calculadora de CTS Mayo y Noviembre (Perú)</h1>
-          <p class="text-slate-600">Cálculo oficial de Compensación por Tiempo de Servicios (CTS), remuneración computable y libre disponibilidad de fondos según el D.S. N° 001-97-TR.</p>
+          <h1>Calculadora de CTS Mayo y Noviembre 2026 (Perú)</h1>
+          <p>Cálculo oficial de Compensación por Tiempo de Servicios (CTS), remuneración computable y libre disponibilidad según el D.S. N.° 001-97-TR.</p>
         </header>
-        <section class="space-y-3">
-          <h2 class="text-xl font-semibold">Remuneración Computable y Depósito Semestral</h2>
-          <p>La CTS es un beneficio social de previsión para el trabajador dependiente. La Remuneración Computable (RC) incluye el sueldo básico, la asignación familiar (S/ 102.50) y un sexto (1/6) de la última gratificación ordinaria percibida.</p>
-          <p>La fórmula de cálculo fracciona la remuneración computable a razón de 1/12 por cada mes calendario completo laborado en el semestre y 1/360 por cada día adicional.</p>
-        </section>
-        <section class="space-y-3">
-          <h2 class="text-xl font-semibold">Caso Práctico Resuelto: Sueldo de S/ 2,500 con Asignación Familiar</h2>
-          <p>Sueldo básico = S/ 2,500.00. Asignación familiar = S/ 102.50. Sexto de gratificación (1/6) = S/ 433.75. Remuneración computable = S/ 3,036.25. Por un semestre completo de 6 meses, el depósito de CTS asciende a S/ 1,518.13.</p>
-        </section>
-        <section class="space-y-3">
-          <h2 class="text-xl font-semibold">Disponibilidad y Libre Retiro</h2>
-          <p>En el régimen ordinario (D.S. 008-2011-TR), se protege un fondo intangible equivalente a 4 remuneraciones brutas, permitiendo retirar el 100% del saldo excedente. Asimismo, bajo normas de libre disponibilidad extraordinaria (Ley 32027), se autoriza el retiro total de fondos acumulados.</p>
+        <section>
+          <h2>Remuneración Computable con RMV 2026 (S/ 1,230)</h2>
+          <p>La Remuneración Computable (RC) suma sueldo básico, asignación familiar (S/ 123.00 desde octubre de 2026 por D.S. N.° 015-2026-TR) y un sexto de la última gratificación. Por 6 meses completos se deposita (RC / 12) x 6.</p>
+          <p>Caso resuelto (básico S/ 2,500 + asig. familiar S/ 123.00): 1/6 gratificación = S/ 437.17; RC = S/ 3,060.17; CTS semestral = S/ 1,530.09.</p>
+          <p><a href="/guias/guia-cts-2026-peru-calculo-fechas-retiro">Leer guía completa: Guía CTS 2026 en Perú</a></p>
         </section>
       </article>
     `,
     faqs: [
       {
         q: '¿Cuándo se deposita la CTS en el Perú?',
-        a: 'La CTS se deposita dos veces al año de forma obligatoria: hasta el 15 de mayo (periodo noviembre-abril) y hasta el 15 de noviembre (periodo mayo-octubre).',
+        a: 'Hasta el 15 de mayo (periodo noviembre-abril) y hasta el 15 de noviembre (periodo mayo-octubre).',
       },
       {
         q: '¿Qué conceptos integran la Remuneración Computable de la CTS?',
-        a: 'La remuneración computable incluye el sueldo básico, la asignación familiar (si percibe S/ 102.50) y un sexto de la última gratificación legal percibida.',
+        a: 'Sueldo básico, asignación familiar (S/ 123.00 desde octubre 2026) y un sexto de la última gratificación legal percibida.',
       },
     ],
   },
+  // Dynamically add all 8 editorial guide routes
+  ...allGuides.map((guide) => ({
+    path: `/guias/${guide.slug}`,
+    title: guide.seoTitle,
+    description: guide.description,
+    schemaType: 'Article',
+    datePublished: guide.publishedAt,
+    dateModified: guide.updatedAt,
+    contentHtml: renderGuideHtml(guide),
+    faqs: guide.faqs.map((f) => ({ q: f.question, a: f.answer })),
+  })),
   {
     path: '/sobre-nosotros',
     title: 'Sobre Nosotros - Calculando',
-    description: 'Conoce Calculando: nuestra misión, compromiso con la privacidad absoluta sin recolección de datos, rigor matemático local y herramientas educativas.',
+    description: 'Conoce Calculando: nuestra misión, compromiso con la privacidad absoluta, rigor matemático local y guías educativas.',
     schemaType: 'WebPage',
-    heading: 'Sobre Calculando',
     contentHtml: `
       <article class="space-y-6">
         <header>
-          <h1 class="text-3xl font-bold mb-2">Sobre Calculando</h1>
-          <p class="text-slate-600">Herramientas de cálculo útiles, transparentes y sin rodeos.</p>
+          <h1>Sobre Calculando</h1>
+          <p>Herramientas de cálculo útiles, transparentes y respaldadas por guías prácticas.</p>
         </header>
-        <section class="space-y-3">
-          <h2 class="text-xl font-semibold">Propósito del Proyecto</h2>
-          <p>Calculando es una suite web independiente enfocada en proveer cálculos matemáticos y académicos rápidos y sin rodeos. Nació con la finalidad de ofrecer una alternativa limpia frente a los sitios web convencionales saturados de anuncios invasivos y textos de relleno innecesarios.</p>
+        <section>
+          <h2>Propósito del Proyecto</h2>
+          <p>Calculando es una suite web independiente enfocada en proveer cálculos matemáticos, académicos y financieros rápidos, precisos y explicados paso a paso. Cada herramienta combina resultados inmediatos con guías claras respaldadas por la normativa vigente.</p>
         </section>
-        <section class="space-y-3">
-          <h2 class="text-xl font-semibold">Privacidad y Procesamiento 100% Local</h2>
+        <section>
+          <h2>Privacidad y Procesamiento Local</h2>
           <p>Todas las operaciones aritméticas se computan directamente en la memoria local de tu dispositivo. Tus notas, datos y cálculos nunca viajan a servidores externos ni se registran en bases de datos comerciales.</p>
         </section>
       </article>
@@ -335,22 +398,25 @@ const routes = [
   {
     path: '/privacidad',
     title: 'Política de Privacidad y Cookies - Calculando',
-    description: 'Política de privacidad de Calculando: procesamiento 100% local en tu navegador, sin recopilación de datos personales y divulgación de cookies de Google AdSense.',
+    description: 'Política de privacidad de Calculando: procesamiento local en tu navegador, Google Analytics 4 anonimizado y cookies de Google AdSense.',
     schemaType: 'WebPage',
-    heading: 'Política de Privacidad',
     contentHtml: `
       <article class="space-y-6">
         <header>
-          <h1 class="text-3xl font-bold mb-2">Política de Privacidad y Cookies</h1>
-          <p class="text-slate-600">Compromiso de privacidad, procesamiento local y cookies publicitarias.</p>
+          <h1>Política de Privacidad y Cookies</h1>
+          <p>Compromiso de privacidad, procesamiento local, analítica agregada y cookies publicitarias.</p>
         </header>
-        <section class="space-y-3">
-          <h2 class="text-xl font-semibold">1. Procesamiento 100% en el Navegador</h2>
-          <p>Calculando opera bajo un modelo de procesamiento 100% en el cliente. Todas las operaciones aritméticas, notas y datos se procesan únicamente en la memoria local de tu navegador.</p>
+        <section>
+          <h2>1. Procesamiento 100% en el Navegador</h2>
+          <p>Calculando procesa todas las operaciones aritméticas únicamente en la memoria local de tu navegador.</p>
         </section>
-        <section class="space-y-3">
-          <h2 class="text-xl font-semibold">2. Publicidad de Terceros y Cookies (Google AdSense)</h2>
-          <p>Calculando utiliza servicios publicitarios de terceros, incluyendo Google AdSense. Google y sus empresas colaboradoras utilizan cookies (incluida la cookie DART) para mostrar anuncios a los usuarios según sus visitas previas. Los usuarios pueden inhabilitar el uso de cookies para publicidad personalizada accediendo a la Configuración de Anuncios de Google (https://adssettings.google.com).</p>
+        <section>
+          <h2>2. Publicidad de Terceros y Cookies (Google AdSense)</h2>
+          <p>Calculando utiliza Google AdSense. Google y sus socios emplean cookies (incluida la cookie DART) para mostrar anuncios según visitas previas. Puedes inhabilitar la publicidad personalizada en Google Ads Settings (https://adssettings.google.com).</p>
+        </section>
+        <section>
+          <h2>3. Analítica Web Agregada (Google Analytics 4)</h2>
+          <p>Calculando utiliza Google Analytics 4 únicamente para medir métricas agregadas de tráfico (páginas visitadas, duración de sesión, tipo de dispositivo). GA4 nunca recibe los valores numéricos ingresados en las calculadoras.</p>
         </section>
       </article>
     `,
@@ -360,33 +426,32 @@ const routes = [
     title: 'Términos y Condiciones de Uso - Calculando',
     description: 'Términos y condiciones de Calculando: herramientas matemáticas libres para uso educativo, descargo de responsabilidad y normas de uso.',
     schemaType: 'WebPage',
-    heading: 'Términos y Condiciones',
     contentHtml: `
       <article class="space-y-6">
         <header>
-          <h1 class="text-3xl font-bold mb-2">Términos y Condiciones de Uso</h1>
-          <p class="text-slate-600">Condiciones de acceso, uso y exención de responsabilidad técnica.</p>
+          <h1>Términos y Condiciones de Uso</h1>
+          <p>Condiciones de acceso, uso y exención de responsabilidad técnica.</p>
         </header>
-        <section class="space-y-3">
-          <h2 class="text-xl font-semibold">1. Aceptación y Gratuidad del Servicio</h2>
-          <p>El acceso y uso de Calculando implica la aceptación plena de los presentes términos. La plataforma es de acceso libre y gratuito para fines académicos, personales y profesionales, sin requerir registro ni pago.</p>
+        <section>
+          <h2>1. Aceptación y Gratuidad del Servicio</h2>
+          <p>El acceso y uso de Calculando implica la aceptación plena de los presentes términos. La plataforma es de acceso libre y gratuito sin requerir registro ni pago.</p>
         </section>
-        <section class="space-y-3">
-          <h2 class="text-xl font-semibold">2. Exención de Responsabilidad Técnica y Fórmulas</h2>
-          <p>Las calculadoras proveen estimaciones basadas en fórmulas matemáticas estándar y redondeo aritmético formal. Los resultados deben contrastarse siempre con los sílabos oficiales, reglamentos universitarios y cronogramas bancarios de cada caso particular.</p>
+        <section>
+          <h2>2. Exención de Responsabilidad Técnica y Fórmulas</h2>
+          <p>Las calculadoras proveen estimaciones basadas en fórmulas matemáticas estándar. Los resultados deben contrastarse siempre con sílabos oficiales, reglamentos universitarios, SUNAT y cronogramas bancarios.</p>
         </section>
       </article>
     `,
   },
 ];
 
-console.log('Generating pre-rendered static HTML files for all routes...');
+console.log(`Generating pre-rendered static HTML files for ${routes.length} routes...`);
 
 for (const route of routes) {
   const canonicalUrl = `https://calculando.me${route.path === '/' ? '/' : route.path}`;
 
   // Replace Title
-  let html = baseHtml.replace(/<title>.*?<\/title>/i, `<title>${route.title}</title>`);
+  let html = baseHtml.replace(/<title>.*?<\/title>/i, `<title>${escapeHtml(route.title)}</title>`);
 
   // Replace or Add Canonical
   const canonicalTag = `<link rel="canonical" href="${canonicalUrl}" />`;
@@ -399,17 +464,21 @@ for (const route of routes) {
   // Replace Meta Description
   html = html.replace(
     /<meta name="description" content=".*?" \/>/i,
-    `<meta name="description" content="${route.description}" />`
+    `<meta name="description" content="${escapeHtml(route.description)}" />`
   );
 
   // Replace OpenGraph tags
   html = html.replace(
+    /<meta property="og:type" content=".*?" \/>/i,
+    `<meta property="og:type" content="${route.schemaType === 'Article' ? 'article' : 'website'}" />`
+  );
+  html = html.replace(
     /<meta property="og:title" content=".*?" \/>/i,
-    `<meta property="og:title" content="${route.title}" />`
+    `<meta property="og:title" content="${escapeHtml(route.title)}" />`
   );
   html = html.replace(
     /<meta property="og:description" content=".*?" \/>/i,
-    `<meta property="og:description" content="${route.description}" />`
+    `<meta property="og:description" content="${escapeHtml(route.description)}" />`
   );
   html = html.replace(
     /<meta property="og:url" content=".*?" \/>/i,
@@ -418,25 +487,58 @@ for (const route of routes) {
 
   // Replace Twitter tags
   html = html.replace(
+    /<meta name="twitter:url" content=".*?" \/>/i,
+    `<meta name="twitter:url" content="${canonicalUrl}" />`
+  );
+  html = html.replace(
     /<meta name="twitter:title" content=".*?" \/>/i,
-    `<meta name="twitter:title" content="${route.title}" />`
+    `<meta name="twitter:title" content="${escapeHtml(route.title)}" />`
   );
   html = html.replace(
     /<meta name="twitter:description" content=".*?" \/>/i,
-    `<meta name="twitter:description" content="${route.description}" />`
+    `<meta name="twitter:description" content="${escapeHtml(route.description)}" />`
   );
 
-  // Inject Rich JSON-LD Schemas
-  const schemas = [
-    {
-      '@context': 'https://schema.org',
-      '@type': route.schemaType,
-      name: route.title,
-      url: canonicalUrl,
-      description: route.description,
-      inLanguage: 'es-PE',
-    },
-  ];
+  // Remove any pre-existing ld+json block just in case
+  html = html.replace(/<script[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>\s*/gi, '');
+
+  // Build single clean JSON-LD schema with id="dynamic-seo-schema"
+  const primarySchema =
+    route.schemaType === 'Article'
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: route.title,
+          url: canonicalUrl,
+          description: route.description,
+          inLanguage: 'es-PE',
+          datePublished: route.datePublished || '2026-12-22',
+          dateModified: route.dateModified || route.datePublished || '2026-12-22',
+          author: {
+            '@type': 'Organization',
+            name: 'Calculando',
+            url: 'https://calculando.me',
+          },
+          publisher: {
+            '@type': 'Organization',
+            name: 'Calculando',
+            url: 'https://calculando.me',
+          },
+          mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': canonicalUrl,
+          },
+        }
+      : {
+          '@context': 'https://schema.org',
+          '@type': route.schemaType,
+          name: route.title,
+          url: canonicalUrl,
+          description: route.description,
+          inLanguage: 'es-PE',
+        };
+
+  const schemas = [primarySchema];
 
   if (route.faqs && route.faqs.length > 0) {
     schemas.push({
@@ -453,12 +555,10 @@ for (const route of routes) {
     });
   }
 
-  const schemaScript = `\n    <script type="application/ld+json">\n    ${JSON.stringify(schemas, null, 2)}\n    </script>\n`;
+  const schemaScript = `\n    <script id="dynamic-seo-schema" type="application/ld+json">\n${JSON.stringify(schemas, null, 2)}\n    </script>\n`;
   html = html.replace('</head>', `${schemaScript}</head>`);
 
-  // Inject visible fallback HTML directly into <div id="root"> without sr-only or aria-hidden!
-  // When React mounts, createRoot replaces this content seamlessly.
-  // When search crawlers or bots inspect the HTML, they see high-value, visible semantic content.
+  // Inject visible semantic fallback HTML directly into <div id="root">
   const preRenderContent = `<div id="root" class="min-h-full flex flex-col"><div class="pre-rendered-fallback max-w-4xl mx-auto px-4 py-8 space-y-6">${route.contentHtml}</div></div>`;
   html = html.replace('<div id="root" class="min-h-full flex flex-col"></div>', preRenderContent);
 

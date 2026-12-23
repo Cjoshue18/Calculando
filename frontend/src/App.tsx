@@ -18,6 +18,8 @@ const TeaCalculatorPage = lazy(() => import('@/pages/TeaCalculatorPage'));
 const RentaQuintaPage = lazy(() => import('@/pages/RentaQuintaPage'));
 const GpaConverterPage = lazy(() => import('@/pages/GpaConverterPage'));
 const CtsCalculatorPage = lazy(() => import('@/pages/CtsCalculatorPage'));
+const GuidesIndexPage = lazy(() => import('@/pages/GuidesIndexPage'));
+const GuideDetailPage = lazy(() => import('@/pages/GuideDetailPage'));
 const PrivacyPage = lazy(() => import('@/pages/PrivacyPage'));
 const TermsPage = lazy(() => import('@/pages/TermsPage'));
 const AboutPage = lazy(() => import('@/pages/AboutPage'));
@@ -47,6 +49,8 @@ const AppContent: React.FC = () => {
             <Route path="/calculadora-renta-quinta-categoria" element={<RentaQuintaPage />} />
             <Route path="/conversor-notas-gpa-vigesimal" element={<GpaConverterPage />} />
             <Route path="/calculadora-cts" element={<CtsCalculatorPage />} />
+            <Route path="/guias" element={<GuidesIndexPage />} />
+            <Route path="/guias/:slug" element={<GuideDetailPage />} />
             <Route path="/sobre-nosotros" element={<AboutPage />} />
             <Route path="/terminos-condiciones" element={<TermsPage />} />
             <Route path="/privacidad" element={<PrivacyPage />} />

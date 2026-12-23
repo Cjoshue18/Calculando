@@ -109,6 +109,11 @@ export const GpaConverterPage: React.FC = () => {
             : 'El estudiante califica con un sólido GPA de 3.33 / 4.00, Grado ECTS B y nota alemana de 2.20, superando ampliamente el corte de postulación.',
         }}
         faqs={faqs}
+        relatedGuide={{
+          slug: '/guias/convertir-notas-vigesimal-gpa-ects-becas',
+          title: 'Convertir notas de 0 a 20 a GPA 4.0, ECTS y escala alemana para becas',
+          summary: 'Por qué dividir entre 5 es un error, tabla WES/Fulbright y Fórmula Bávara Modificada para el DAAD.',
+        }}
       />
     </ToolLayout>
   );

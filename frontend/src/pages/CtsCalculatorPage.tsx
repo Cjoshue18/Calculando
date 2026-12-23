@@ -12,7 +12,7 @@ const ctsFaqsEs: FAQItem[] = [
   },
   {
     question: '¿Qué conceptos integran la Remuneración Computable (RC) de la CTS?',
-    answer: 'Conforme al Art. 6 del D.S. 001-97-TR, la remuneración computable se compone del sueldo básico mensual, la asignación familiar (si percibe S/ 102.50) y un sexto (1/6) de la última gratificación ordinaria percibida en julio o diciembre. Si el trabajador percibe comisiones u horas extras regulares (al menos 3 meses en el semestre), se incorpora su promedio.',
+    answer: 'Conforme al Art. 6 del D.S. 001-97-TR, la remuneración computable se compone del sueldo básico mensual, la asignación familiar (S/ 123.00 desde octubre de 2026 con RMV de S/ 1,230) y un sexto (1/6) de la última gratificación ordinaria percibida en julio o diciembre. Si el trabajador percibe comisiones u horas extras regulares (al menos 3 meses en el semestre), se incorpora su promedio.',
   },
   {
     question: '¿Cómo se calcula la CTS si trabajé menos de 6 meses?',
@@ -72,7 +72,7 @@ export const CtsCalculatorPage: React.FC = () => {
           points: [
             isEn
               ? 'Computable Remuneration (RC): Base salary plus family allowance plus 1/6 of the last gratification received.'
-              : 'Remuneración Computable (RC): Está integrada por la remuneración básica más la asignación familiar (S/ 102.50) más un sexto (1/6) de la última gratificación legal percibida (Art. 6 y 18).',
+              : 'Remuneración Computable (RC): Está integrada por la remuneración básica más la asignación familiar (S/ 123.00 vigente desde octubre 2026) más un sexto (1/6) de la última gratificación legal percibida (Art. 6 y 18).',
             isEn
               ? 'Semiannual Calculation: Each full month equals RC / 12, while additional days equal RC / 360.'
               : 'Cálculo por meses y días: Por cada mes calendario completo laborado en el semestre se deposita 1/12 de la RC. La fracción de días se computa a razón de 1/360 de la RC.',
@@ -84,20 +84,20 @@ export const CtsCalculatorPage: React.FC = () => {
         workedExample={{
           title: isEn ? 'Worked Real Example: Base Salary S/ 2,500 with Full 6 Months' : 'Caso de Estudio Resuelto: Sueldo Básico de S/ 2,500 con Asignación Familiar',
           scenario: isEn
-            ? 'A full-time private sector employee earns S/ 2,500 base per month, receives family allowance (S/ 102.50), and worked the complete 6 months of the semester.'
-            : 'Un trabajador en planilla del régimen general percibe un sueldo básico de S/ 2,500.00 al mes, tiene hijos menores (asignación familiar de S/ 102.50) y laboró el semestre completo (6 meses). Su última gratificación fue de S/ 2,602.50.',
+            ? 'A full-time private sector employee earns S/ 2,500 base per month, receives family allowance (S/ 123.00), and worked the complete 6 months of the semester.'
+            : 'Un trabajador en planilla del régimen general percibe un sueldo básico de S/ 2,500.00 al mes, tiene hijos menores (asignación familiar de S/ 123.00 con RMV de S/ 1,230) y laboró el semestre completo (6 meses). Su última gratificación fue de S/ 2,623.00.',
           steps: [
             {
               label: isEn ? 'Step 1 - Sixth of Gratification' : 'Paso 1 - Sexto de Gratificación (1/6)',
-              detail: 'S/ 2,602.50 ÷ 6 = S/ 433.75.',
+              detail: 'S/ 2,623.00 ÷ 6 = S/ 437.17.',
             },
             {
               label: isEn ? 'Step 2 - Computable Remuneration' : 'Paso 2 - Remuneración Computable (RC)',
-              detail: 'S/ 2,500.00 (básico) + S/ 102.50 (asig. familiar) + S/ 433.75 (1/6 grati) = S/ 3,036.25.',
+              detail: 'S/ 2,500.00 (básico) + S/ 123.00 (asig. familiar) + S/ 437.17 (1/6 grati) = S/ 3,060.17.',
             },
             {
               label: isEn ? 'Step 3 - Semiannual CTS Deposit' : 'Paso 3 - Depósito Semestral de CTS',
-              detail: '(S/ 3,036.25 ÷ 12) × 6 meses completos = S/ 1,518.13.',
+              detail: '(S/ 3,060.17 ÷ 12) × 6 meses completos = S/ 1,530.09.',
             },
             {
               label: isEn ? 'Step 4 - Intangible Reserve' : 'Paso 4 - Fondo Intangible (4 Sueldos Brutos)',
@@ -105,10 +105,15 @@ export const CtsCalculatorPage: React.FC = () => {
             },
           ],
           conclusion: isEn
-            ? 'The employer deposits S/ 1,518.13 into the workers CTS bank account by May 15th or November 15th.'
-            : 'El empleador deposita exactamente S/ 1,518.13 en la cuenta bancaria de CTS del trabajador antes de la fecha límite.',
+            ? 'The employer deposits S/ 1,530.09 into the workers CTS bank account by May 15th or November 15th.'
+            : 'El empleador deposita exactamente S/ 1,530.09 en la cuenta bancaria de CTS del trabajador antes de la fecha límite.',
         }}
         faqs={faqs}
+        relatedGuide={{
+          slug: '/guias/guia-cts-2026-peru-calculo-fechas-retiro',
+          title: 'Guía CTS 2026 en Perú: RMV S/ 1,230, fechas y libre retiro',
+          summary: 'Comparativa entre régimen general, pequeña y microempresa, conceptos computables y reglas de disponibilidad.',
+        }}
       />
     </ToolLayout>
   );

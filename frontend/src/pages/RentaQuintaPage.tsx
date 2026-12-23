@@ -8,7 +8,7 @@ import { useLanguage } from '@/context/LanguageContext';
 const rentaQuintaFaqsEs: FAQItem[] = [
   {
     question: '¿A partir de qué sueldo mensual se retiene impuesto a la renta de 5ta categoría?',
-    answer: 'Para el ejercicio tributario con UIT de S/ 5,150, la deducción inafecta obligatoria de 7 UIT equivale a S/ 36,050 al año. En un régimen común (12 sueldos ordinarios más 2 gratificaciones con bonificación del 9%), se empieza a retener a partir de un sueldo mensual aproximado de S/ 2,542. Por debajo de ese ingreso, la retención en boleta es de S/ 0.00.',
+    answer: 'Para el ejercicio tributario 2026 con UIT oficial de S/ 5,500 (D.S. N.° 301-2025-EF), la deducción inafecta obligatoria de 7 UIT equivale a S/ 38,500 al año. En un régimen común (12 sueldos ordinarios más 2 gratificaciones con bonificación del 9%), se empieza a retener a partir de un sueldo mensual aproximado de S/ 2,715. Por debajo de ese ingreso, la retención en boleta es de S/ 0.00.',
   },
   {
     question: '¿Cuáles son los tramos y tasas progresivas del impuesto a la renta de 5ta categoría?',
@@ -16,7 +16,7 @@ const rentaQuintaFaqsEs: FAQItem[] = [
   },
   {
     question: '¿Qué gastos adicionales permiten deducir hasta 3 UIT adicionales?',
-    answer: 'Conforme a la normativa de SUNAT, los trabajadores pueden deducir hasta 3 UIT adicionales (S/ 15,450) por consumos acreditados con DNI en boletas electrónicas: 15% en restaurantes, bares y hoteles; 30% en servicios profesionales o de oficios (4ta categoría); 30% en servicios médicos y odontológicos; 30% en alquiler de inmuebles; y 100% de aportaciones a EsSalud por trabajadoras del hogar.',
+    answer: 'Conforme a la normativa de SUNAT, los trabajadores pueden deducir hasta 3 UIT adicionales (S/ 16,500 en 2026) por consumos acreditados con DNI en boletas electrónicas: 15% en restaurantes, bares y hoteles; 30% en servicios profesionales o de oficios (4ta categoría); 30% en servicios médicos y odontológicos; 30% en alquiler de inmuebles; y 100% de aportaciones a EsSalud por trabajadoras del hogar.',
   },
   {
     question: '¿Por qué la retención en mi boleta cambia a lo largo de los meses?',
@@ -31,7 +31,7 @@ const rentaQuintaFaqsEs: FAQItem[] = [
 const rentaQuintaFaqsEn: FAQItem[] = [
   {
     question: 'What is the salary threshold for 5th category payroll tax in Peru?',
-    answer: 'Under Peruvian tax law, employees enjoy an initial statutory tax-free exemption of 7 UIT (PEN 36,050 for a PEN 5,150 UIT). For workers receiving 14 monthly wages plus the 9% healthcare bonus, tax withholding begins above approximately PEN 2,542 gross per month.',
+    answer: 'Under Peruvian tax law in 2026, employees enjoy a statutory tax-free exemption of 7 UIT (PEN 38,500 for the official PEN 5,500 UIT). For workers receiving 14 monthly wages plus the 9% healthcare bonus, tax withholding begins above approximately PEN 2,715 gross per month.',
   },
   {
     question: 'How do progressive tax brackets work for Peruvian employees?',
@@ -72,7 +72,7 @@ export const RentaQuintaPage: React.FC = () => {
           points: [
             isEn
               ? 'Statutory Deduction: The first 7 UIT of annual gross income are completely exempt from tax under Article 46.'
-              : 'Deducción inafecta de 7 UIT: El Artículo 46 de la Ley otorga a todo trabajador dependiente una deducción fija automática equivalente a 7 UIT anuales (S/ 36,050 para UIT de S/ 5,150).',
+              : 'Deducción inafecta de 7 UIT: El Artículo 46 de la Ley otorga a todo trabajador dependiente una deducción fija automática equivalente a 7 UIT anuales (S/ 38,500 para la UIT 2026 de S/ 5,500).',
             isEn
               ? 'Progressive Brackets: Tax applies incrementally only to the income exceeding the 7 UIT threshold across 5 tax brackets (8% to 30%).'
               : 'Escala Progresiva Acumulativa: De conformidad con el Artículo 53, el impuesto se aplica de forma escalonada. Quien entra al segundo tramo solo paga el 14% por la porción que supera las 5 UIT.',
@@ -82,37 +82,42 @@ export const RentaQuintaPage: React.FC = () => {
           ],
         }}
         workedExample={{
-          title: isEn ? 'Worked Real Example: Monthly Salary S/ 4,500 with Gratifications' : 'Caso de Estudio Resuelto: Sueldo Bruto Mensual de S/ 4,500 en Planilla',
+          title: isEn ? 'Worked Real Example: Monthly Salary S/ 5,000 with Gratifications' : 'Caso de Estudio Resuelto: Sueldo Bruto Mensual de S/ 5,000 en Planilla',
           scenario: isEn
-            ? 'An employee earns S/ 4,500 gross per month with legal July and December gratifications (including the 9% EsSalud extraordinary bonus) and a UIT of S/ 5,150.'
-            : 'Un trabajador en planilla percibe un sueldo bruto mensual de S/ 4,500.00 con derecho a dos gratificaciones legales completas (Julio y Diciembre con bonificación extraordinaria del 9% según Ley 30334).',
+            ? 'An employee earns S/ 5,000 gross per month with legal July and December gratifications (including the 9% EsSalud extraordinary bonus) and the official 2026 UIT of S/ 5,500.'
+            : 'Un trabajador en planilla percibe un sueldo bruto mensual de S/ 5,000.00 con derecho a dos gratificaciones legales completas (Julio y Diciembre con bonificación extraordinaria del 9% según Ley 30334) y UIT 2026 de S/ 5,500.',
           steps: [
             {
               label: isEn ? 'Step 1 - Projected Annual Gross Income' : 'Paso 1 - Renta Bruta Anual Proyectada',
-              detail: '(12 × 4,500) + (2 × 4,500 × 1.09) = 54,000 + 9,810 = S/ 63,810.00.',
+              detail: '(12 × 5,000) + (2 × 5,000 × 1.09) = 60,000 + 10,900 = S/ 70,900.00.',
             },
             {
               label: isEn ? 'Step 2 - 7 UIT Statutory Deduction' : 'Paso 2 - Deducción Inafecta de 7 UIT',
-              detail: '7 × S/ 5,150 = S/ 36,050.00.',
+              detail: '7 × S/ 5,500 = S/ 38,500.00.',
             },
             {
               label: isEn ? 'Step 3 - Net Taxable Income' : 'Paso 3 - Renta Neta Imponible',
-              detail: '63,810.00 - 36,050.00 = S/ 27,760.00 sujeta a impuesto.',
+              detail: '70,900.00 - 38,500.00 = S/ 32,400.00 sujeta a impuesto.',
             },
             {
               label: isEn ? 'Step 4 - Progressive Bracket Breakdown' : 'Paso 4 - Aplicación de Tramos Progresivos',
-              detail: 'Tramo 1 (hasta 5 UIT = S/ 25,750 al 8%): S/ 2,060.00. Tramo 2 (exceso de S/ 2,010 al 14%): S/ 281.40. Impuesto Anual Total: S/ 2,341.40.',
+              detail: 'Tramo 1 (hasta 5 UIT = S/ 27,500 al 8%): S/ 2,200.00. Tramo 2 (exceso de S/ 4,900 al 14%): S/ 686.00. Impuesto Anual Total: S/ 2,886.00.',
             },
             {
               label: isEn ? 'Step 5 - Average Monthly Withholding' : 'Paso 5 - Retención Mensual en Boleta',
-              detail: 'S/ 2,341.40 ÷ 12 meses = S/ 195.12 promedio mensual descontado en la boleta de pago.',
+              detail: 'S/ 2,886.00 ÷ 12 meses = S/ 240.50 promedio mensual descontado en la boleta de pago.',
             },
           ],
           conclusion: isEn
-            ? 'The employee has an annual tax liability of S/ 2,341.40 (an effective tax rate of only 3.67% over gross earnings), withheld at approximately S/ 195.12 per month.'
-            : 'El trabajador paga S/ 2,341.40 de impuesto anual (una tasa efectiva de solo 3.67% sobre sus ingresos brutos totales), lo que equivale a un descuento promedio en boleta de S/ 195.12 al mes.',
+            ? 'The employee has an annual tax liability of S/ 2,886.00 (an effective tax rate of only 4.07% over gross earnings), withheld at approximately S/ 240.50 per month.'
+            : 'El trabajador paga S/ 2,886.00 de impuesto anual (una tasa efectiva de solo 4.07% sobre sus ingresos brutos totales), lo que equivale a un descuento promedio en boleta de S/ 240.50 al mes.',
         }}
         faqs={faqs}
+        relatedGuide={{
+          slug: '/guias/renta-quinta-categoria-2026-uit-5500-sunat',
+          title: 'Impuesto a la Renta de 5ta Categoría 2026: UIT S/ 5,500 y tabla de tramos',
+          summary: 'Revisa los divisores mensuales del Art. 40, gastos deducibles de hasta 3 UIT (S/ 16,500) y dos casos resueltos paso a paso.',
+        }}
       />
     </ToolLayout>
   );
